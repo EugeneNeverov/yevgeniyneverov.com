@@ -21,12 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v6
       - name: Install, check, build and upload Astro site
         uses: withastro/action@v6
         with:
           node-version: 24
-          package-manager: npm@latest
+          package-manager: npm@11.6.2
 
   deploy:
     if: github.event_name != 'pull_request'
@@ -38,4 +38,4 @@ jobs:
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4

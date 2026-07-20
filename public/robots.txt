@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://yevgeniyneverov.com/sitemap-index.xml

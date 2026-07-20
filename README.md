@@ -41,7 +41,7 @@ GitHub Pages is static. The contact form sends requests to a separate Cloudflare
 Required Worker secrets:
 
 - `NOTION_TOKEN`
-- `NOTION_DATABASE_ID`
+- `NOTION_DATA_SOURCE_ID`
 - `ALLOWED_ORIGIN`
 
 Public Astro variable:

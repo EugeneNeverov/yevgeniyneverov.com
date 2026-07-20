@@ -1,6 +1,10 @@
-name = "yevgeniy-contact"
+name = "yevgeniy-contact-worker"
 main = "src/index.ts"
 compatibility_date = "2026-07-20"
 
 [vars]
-ALLOWED_ORIGIN = "https://yevgeniyneverov.com"
+ALLOWED_ORIGIN = "https://eugeneverov.github.io"
+
+# Store secrets with:
+# wrangler secret put NOTION_TOKEN
+# wrangler secret put NOTION_DATA_SOURCE_ID
