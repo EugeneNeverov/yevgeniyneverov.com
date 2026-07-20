@@ -1,6 +1,14 @@
-# yevgeniyneverov.com
+# Yevgeniy Neverov — Executive Website
 
-Executive-first personal website built with Astro and deployed to GitHub Pages.
+Static executive website built with Astro, TypeScript and content collections.
+
+## Current deployment target
+
+Until a custom domain is configured, the site is built for:
+
+`https://eugeneverov.github.io/yevgeniyneverov.com/`
+
+When a custom domain is ready, set the repository variable `SITE_URL` to the full origin, for example `https://yevgeniyneverov.com`, and add `public/CNAME` with the domain name.
 
 ## Local development
 
@@ -9,18 +17,37 @@ npm install
 npm run dev
 ```
 
-## Production build
+## Validation
 
 ```bash
+npm run check
 npm run build
 ```
 
-## Deployment
+## GitHub Pages
 
-1. Create repository `EugeneNeverov/yevgeniyneverov.com`.
-2. Push this project to `main`.
-3. In **Settings → Pages**, set Source to **GitHub Actions**.
-4. Configure the custom domain after registration and DNS setup.
-5. Add repository variables `PUBLIC_PLAUSIBLE_DOMAIN` and `PUBLIC_CONTACT_ENDPOINT` when ready.
+The workflow in `.github/workflows/deploy.yml`:
 
-The contact endpoint is a separate Cloudflare Worker under `/worker`; Notion credentials must never be exposed in GitHub Pages client code.
+1. validates pull requests;
+2. builds every push to `main`;
+3. deploys `main` to GitHub Pages.
+
+After creating `EugeneNeverov/yevgeniyneverov.com`, set **Settings → Pages → Source** to **GitHub Actions**.
+
+## Contact form
+
+GitHub Pages is static. The contact form sends requests to a separate Cloudflare Worker in `worker/`, which stores qualified inbound opportunities in Notion. Never expose the Notion token in Astro public variables.
+
+Required Worker secrets:
+
+- `NOTION_TOKEN`
+- `NOTION_DATABASE_ID`
+- `ALLOWED_ORIGIN`
+
+Public Astro variable:
+
+- `PUBLIC_CONTACT_ENDPOINT`
+
+## Analytics
+
+Set `PUBLIC_PLAUSIBLE_DOMAIN` only after Plausible is configured. The MVP intentionally avoids advertising pixels and non-essential cookies.

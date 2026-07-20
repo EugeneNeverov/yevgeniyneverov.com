@@ -2,10 +2,13 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-const site = process.env.SITE_URL ?? 'https://yevgeniyneverov.com';
+const customSite = process.env.SITE_URL;
+const site = customSite ?? 'https://eugeneverov.github.io';
+const base = customSite ? undefined : '/yevgeniyneverov.com';
 
 export default defineConfig({
   site,
+  base,
   output: 'static',
   integrations: [mdx(), sitemap()],
   markdown: { shikiConfig: { theme: 'github-dark' } },
