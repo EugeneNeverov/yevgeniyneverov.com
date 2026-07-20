@@ -1,0 +1,6 @@
+name = "yevgeniy-contact"
+main = "src/index.ts"
+compatibility_date = "2026-07-20"
+
+[vars]
+ALLOWED_ORIGIN = "https://yevgeniyneverov.com"

@@ -1,0 +1,4 @@
+---
+const links=[['Work','/work/'],['Leadership','/leadership/'],['Knowledge','/knowledge/'],['About','/about/']];
+---
+<header class="site-header"><div class="container nav"><a class="brand" href="/">Yevgeniy Neverov</a><nav class="nav-links" aria-label="Primary">{links.map(([label,href])=><a href={href}>{label}</a>)}<a class="button primary" href="/contact/">Get in touch</a></nav></div></header>

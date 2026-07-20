@@ -1,0 +1,33 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const work = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/work' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    company: z.string(),
+    role: z.string(),
+    period: z.string(),
+    capabilities: z.array(z.string()),
+    metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
+    order: z.number().default(100),
+  }),
+});
+
+const knowledge = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/knowledge' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    category: z.enum(['Product Leadership','Product Operations','Platforms','Monetization','Publishing','AI Workflows']),
+    publishedAt: z.coerce.date(),
+    updatedAt: z.coerce.date().optional(),
+    draft: z.boolean().default(true),
+    featured: z.boolean().default(false),
+  }),
+});
+
+export const collections = { work, knowledge };

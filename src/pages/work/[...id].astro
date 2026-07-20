@@ -1,0 +1,6 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';import {getCollection,render} from 'astro:content';
+export async function getStaticPaths(){const items=await getCollection('work',({data})=>!data.draft);return items.map(item=>({params:{id:item.id},props:{item}}));}
+const {item}=Astro.props;const {Content}=await render(item);
+---
+<BaseLayout title={`${item.data.title} — Yevgeniy Neverov`} description={item.data.summary}><section class="hero"><div class="container"><p class="eyebrow">{item.data.company} · {item.data.role}</p><h1>{item.data.title}</h1><p class="lead">{item.data.summary}</p><div class="tags">{item.data.capabilities.map(x=><span class="tag">{x}</span>)}</div></div></section>{item.data.metrics.length>0&&<section class="section dark"><div class="container grid grid-3">{item.data.metrics.map(m=><div><div class="metric">{m.value}</div><p class="muted">{m.label}</p></div>)}</div></section>}<section class="section"><article class="container prose"><Content/></article></section></BaseLayout>
