@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-const customSite = process.env.SITE_URL;
+const customSite = process.env.SITE_URL?.trim() || undefined;
 const site = customSite ?? 'https://eugeneverov.github.io';
 const base = customSite ? undefined : '/yevgeniyneverov.com';
 
