@@ -4,7 +4,7 @@ export const prerender = true;
 
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL;
-  const sitemap = new URL(`${base}sitemap-index.xml`, site).toString();
+  const sitemap = new URL(`${base}/sitemap-index.xml`, site).toString();
 
   return new Response(`User-agent: *\nAllow: /\nSitemap: ${sitemap}\n`, {
     headers: { 'content-type': 'text/plain; charset=utf-8' },
