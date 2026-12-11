@@ -14,16 +14,16 @@ export const socials = [
 export const linkedinRecommendations = 'https://www.linkedin.com/in/yevgeniyvneverov/details/recommendations/';
 
 /**
- * Companies and partners. Add `logo` (path under /public, e.g. '/logos/nvidia.svg')
- * once approved logo files are available; until then the name is shown as text.
+ * Companies and partners. `height` balances the logos optically (px).
+ * Logos are trademarks of their owners and are shown to indicate past work and partnerships.
  */
-export const partners: { name: string; logo?: string }[] = [
-  { name: 'Xsolla' },
-  { name: 'RedPad Games' },
-  { name: 'NVIDIA' },
-  { name: 'Epic Games' },
-  { name: 'AWS' },
-  { name: 'Dar' },
+export const partners: { name: string; logo?: string; height?: number }[] = [
+  { name: 'Xsolla', logo: '/logos/xsolla.svg', height: 22 },
+  { name: 'RedPad Games', logo: '/logos/redpad-games.png', height: 44 },
+  { name: 'NVIDIA', logo: '/logos/nvidia.svg', height: 26 },
+  { name: 'Epic Games', logo: '/logos/epic-games.svg', height: 42 },
+  { name: 'AWS', logo: '/logos/aws.svg', height: 32 },
+  { name: 'DAR', logo: '/logos/dar.png', height: 24 },
 ];
 
 /** Portrait. Set to a path under /public (e.g. '/photo.jpg') once the photo is added. */

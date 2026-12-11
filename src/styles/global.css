@@ -127,9 +127,10 @@ p { margin: 0; }
 .path .button { margin-top: auto; align-self: flex-start; }
 
 /* Partners */
-.partners { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 44px; margin-top: 20px; }
+.partners { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px; margin-top: 20px; }
 .partners li { list-style: none; font-family: var(--font-display); font-size: 1.15rem; color: var(--slate); }
-.partners img { height: 28px; width: auto; filter: grayscale(1); opacity: .75; }
+.partners img { height: 28px; width: auto; filter: brightness(0); opacity: .55; transition: filter .2s, opacity .2s; }
+.partners li:hover img { filter: none; opacity: 1; }
 .partners-wrap h2 { max-width: none; }
 .partners-wrap { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding-block: 28px; }
 ul.partners { padding: 0; margin: 20px 0 0; }
