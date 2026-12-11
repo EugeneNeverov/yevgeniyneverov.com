@@ -5,7 +5,7 @@ import ContactBand from '../components/ContactBand.astro';
 import { getCollection } from 'astro:content';
 import { langPath, sitePath, type Lang } from '../lib/paths';
 import { t } from '../i18n/ui';
-import { partners, portrait, testimonials, linkedinRecommendations } from '../data/site';
+import { partners, avatar, testimonials, linkedinRecommendations } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
@@ -18,7 +18,7 @@ const principles = d.approach.principles.slice(0, 4);
     <div class="container hero-grid">
       <div>
         <p class="hero-role">
-          {portrait && <img src={sitePath(portrait)} alt={d.meta.siteName} width="56" height="56" />}
+          {avatar && <img src={sitePath(avatar)} alt="" width="64" height="64" />}
           <span><strong style="color:var(--ink)">{d.meta.siteName}</strong><br />{h.role}</span>
         </p>
         <h1>{h.h1}</h1>

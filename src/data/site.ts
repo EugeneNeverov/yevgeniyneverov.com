@@ -26,8 +26,10 @@ export const partners: { name: string; logo?: string; height?: number }[] = [
   { name: 'DAR', logo: '/logos/dar.png', height: 24 },
 ];
 
-/** Portrait. Set to a path under /public (e.g. '/photo.jpg') once the photo is added. */
-export const portrait: string | null = null;
+/** Photos under /public/photos. */
+export const portrait: string | null = '/photos/portrait.jpg';
+export const avatar: string | null = '/photos/avatar.jpg';
+export const speakingPhoto: string | null = '/photos/speaking.jpg';
 
 /** Recommendations from LinkedIn, quoted in the original English. */
 export const testimonials = [

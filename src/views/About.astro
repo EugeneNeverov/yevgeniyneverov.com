@@ -3,16 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { sitePath, type Lang } from '../lib/paths';
 import { t } from '../i18n/ui';
-import { portrait } from '../data/site';
+import { portrait, speakingPhoto } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang).about;
 ---
 <BaseLayout lang={lang} title={d.title} description={d.description}>
   <section class="page-hero">
-    <div class="container" style={portrait ? 'display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:end' : undefined}>
+    <div class="container about-hero" style={portrait ? 'display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:end' : undefined}>
       <div><h1 style="max-width:20ch">{d.h1}</h1><p class="lead">{d.lead}</p></div>
-      {portrait && <img class="portrait" src={sitePath(portrait)} alt={t(lang).meta.siteName} />}
+      {portrait && <img class="portrait" src={sitePath(portrait)} alt={t(lang).meta.siteName} width="800" height="1000" />}
     </div>
   </section>
   <section class="section" style="padding-top:0" aria-labelledby="career">
@@ -23,10 +23,17 @@ const d = t(lang).about;
       </ol>
     </div>
   </section>
+  {speakingPhoto && (
+    <section class="section">
+      <div class="container"><img class="wide-photo" src={sitePath(speakingPhoto)} alt={lang === 'ru' ? 'Евгений Неверов выступает на отраслевой дискуссии' : 'Yevgeniy Neverov speaking at an industry panel'} width="1500" height="1000" loading="lazy" /></div>
+    </section>
+  )}
   <section class="section">
-    <div class="container principles">
-      <div><h3>{d.communityTitle}</h3><p>{d.community}</p></div>
-      <div><h3>{d.nameTitle}</h3><p>{d.name}</p></div>
+    <div class="container">
+      <div class="principles">
+        <div><h3>{d.communityTitle}</h3><p>{d.community}</p></div>
+        <div><h3>{d.nameTitle}</h3><p>{d.name}</p></div>
+      </div>
     </div>
   </section>
   <ContactBand lang={lang} />
