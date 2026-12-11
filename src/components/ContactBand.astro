@@ -1,0 +1,22 @@
+---
+import { langPath, type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+import { contact, socials } from '../data/site';
+interface Props { lang: Lang; title?: string; text?: string }
+const { lang } = Astro.props;
+const d = t(lang);
+const title = Astro.props.title ?? d.home.ctaTitle;
+const text = Astro.props.text ?? d.home.ctaText;
+const main = socials.filter((s) => s.id === 'linkedin' || s.id === 'telegram');
+---
+<section class="section on-ink" aria-labelledby="cta-title">
+  <div class="container">
+    <h2 id="cta-title">{title}</h2>
+    <p class="lead" style="margin-top:20px">{text}</p>
+    <div class="actions" style="margin-top:32px">
+      <a class="button solid" href={`mailto:${contact.email}`}>{contact.email}</a>
+      {main.map((s) => <a class="button" href={s.url} target="_blank" rel="me noopener">{s.label}</a>)}
+      <a class="button" href={langPath(lang, '/contact/')}>{d.nav.contact}</a>
+    </div>
+  </div>
+</section>

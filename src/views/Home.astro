@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lenses from '../components/Lenses.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { getCollection } from 'astro:content';
+import { langPath, sitePath, type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+import { partners, portrait, testimonials, linkedinRecommendations } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const h = d.home;
+const work = (await getCollection('work', ({ data }) => data.lang === lang && data.featured && !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const principles = d.approach.principles.slice(0, 4);
+---
+<BaseLayout lang={lang} title={h.title}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-role">
+          {portrait && <img src={sitePath(portrait)} alt={d.meta.siteName} width="56" height="56" />}
+          <span><strong style="color:var(--ink)">{d.meta.siteName}</strong><br />{h.role}</span>
+        </p>
+        <h1>{h.h1}</h1>
+        <p class="lead">{h.lead}</p>
+      </div>
+      <Lenses lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="paths-title">
+    <div class="container">
+      <h2 id="paths-title" class="section-head" style="margin-bottom:28px">{h.pathsTitle}</h2>
+      <div class="paths">
+        {h.paths.map((p, i) => (
+          <article class:list={['path', i === 1 && 'buy']}>
+            <p class="kicker">{p.kicker}</p>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <a class:list={['button', i === 1 && 'solid']} href={langPath(lang, p.href)}>{p.cta}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="partners-title">
+    <div class="container partners-wrap">
+      <h2 id="partners-title" class="muted" style="font-family:var(--font-body);font-size:var(--step--1);font-weight:400;letter-spacing:0">{h.partnersTitle}</h2>
+      <ul class="partners">
+        {partners.map((p) => <li>{p.logo ? <img src={sitePath(p.logo)} alt={p.name} /> : p.name}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="facts-title">
+    <div class="container">
+      <h2 id="facts-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{h.factsTitle}</h2>
+      <dl class="facts">
+        {h.facts.map(([v, l]) => <div class="fact"><dt>{v}</dt><dd>{l}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="work-title">{h.workTitle}</h2>
+        <a href={langPath(lang, '/work/')}>{h.workAll}</a>
+      </div>
+      <ul class="work-list">
+        {work.map((w) => (
+          <li class="work-row">
+            <a href={langPath(lang, `/work/${w.data.page}/`)}>
+              <p class="company">{w.data.company}<span>{w.data.role}</span></p>
+              <div><h3>{w.data.title}</h3><p class="summary">{w.data.summary}</p></div>
+              <p class="period">{w.data.period}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section on-ink" aria-labelledby="quotes-title">
+    <div class="container">
+      <h2 id="quotes-title" class="section-head">{h.quotesTitle}</h2>
+      <div class="quotes">
+        {testimonials.map((q) => (
+          <figure class="quote" lang="en">
+            <blockquote><p>{q.quote}</p></blockquote>
+            <figcaption><strong>{q.name}</strong><span class="muted">{q.role}. <span lang={lang}>{q.relation[lang]}</span></span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="quote-note"><a href={linkedinRecommendations} target="_blank" rel="noopener">{h.quotesMore}</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="approach-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="approach-title">{h.approachTitle}</h2>
+        <a href={langPath(lang, '/approach/')}>{h.approachMore}</a>
+      </div>
+      <ul class="principles">
+        {principles.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <ContactBand lang={lang} />
+</BaseLayout>

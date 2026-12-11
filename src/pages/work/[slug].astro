@@ -1,0 +1,10 @@
+---
+import View from '../../views/WorkItem.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths() {
+  const items = await getCollection('work', ({ data }) => data.lang === 'en' && !data.draft);
+  return items.map((item) => ({ params: { slug: item.data.page }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+<View lang="en" item={item} />

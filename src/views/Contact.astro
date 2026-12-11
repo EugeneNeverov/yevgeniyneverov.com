@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+import { contact, socials } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).contact;
+---
+<BaseLayout lang={lang} title={d.title} description={d.description}>
+  <section class="page-hero"><div class="container"><h1>{d.h1}</h1><p class="lead">{d.lead}</p></div></section>
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <ul class="channels">
+        <li class="channel">
+          <span class="label">{d.emailLabel}</span>
+          <a class="value" href={`mailto:${contact.email}`}>{contact.email}</a>
+          <button class="copy" type="button" data-copy={contact.email} data-done={d.copied}>{d.copy}</button>
+        </li>
+        {socials.map((s) => (
+          <li class="channel">
+            <span class="label">{s.label}</span>
+            <a class="value" href={s.url} target="_blank" rel="me noopener">{s.handle}</a>
+            <span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="include">
+    <div class="container">
+      <h2 id="include" class="section-head">{d.includeTitle}</h2>
+      <ul class="principles">{d.include.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ul>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+      const label = btn.textContent;
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+          btn.textContent = btn.dataset.done ?? label;
+          setTimeout(() => (btn.textContent = label), 2000);
+        } catch { /* clipboard unavailable: the mailto link still works */ }
+      });
+    });
+  </script>
+</BaseLayout>

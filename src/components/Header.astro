@@ -1,5 +1,39 @@
 ---
-import { sitePath } from '../lib/paths';
-const links=[['Work','/work/'],['Leadership','/leadership/'],['Knowledge','/knowledge/'],['About','/about/']];
+import { langPath, pagePath, type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const current = pagePath(Astro.url.pathname);
+const other: Lang = lang === 'en' ? 'ru' : 'en';
+const links: [string, string][] = [
+  [d.nav.work, '/work/'],
+  [d.nav.advisory, '/advisory/'],
+  [d.nav.approach, '/approach/'],
+  [d.nav.about, '/about/'],
+  [d.nav.contact, '/contact/'],
+];
+const isCurrent = (href: string) => current === href || (href !== '/' && current.startsWith(href));
 ---
-<header class="site-header"><div class="container nav"><a class="brand" href={sitePath('/')}>Yevgeniy Neverov</a><nav class="nav-links" aria-label="Primary">{links.map(([label,href])=><a href={sitePath(href)}>{label}</a>)}<a class="button primary" href={sitePath('/contact/')}>Get in touch</a></nav></div></header>
+<a class="skip" href="#main">{d.nav.skip}</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href={langPath(lang, '/')}>
+      <svg class="brand-mark" viewBox="0 0 30 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="var(--build)" style="mix-blend-mode:multiply"/><circle cx="21" cy="9" r="9" fill="var(--buy)" style="mix-blend-mode:multiply"/></svg>
+      {d.meta.siteName}
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">{d.nav.menu}</button>
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
+      {links.map(([label, href]) => <a href={langPath(lang, href)} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>)}
+      <a class="lang" href={langPath(other, current)} hreflang={other} lang={other}>{other.toUpperCase()}<span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, {d.nav.switchTo}</span></a>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('primary-nav');
+  btn?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open') ?? false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+</script>

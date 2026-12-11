@@ -1,0 +1,14 @@
+---
+import type { Lang } from '../lib/paths';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const labels = lang === 'ru' ? { build: 'Строим', buy: 'Покупают' } : { build: 'Build', buy: 'Buy' };
+---
+<svg class="lenses" viewBox="0 0 460 300" role="img" aria-label={lang === 'ru' ? 'Две линзы: что команда может построить и за что клиент заплатит' : 'Two lenses: what a team can build and what a customer will buy'}>
+  <circle class="lens-build" cx="160" cy="150" r="140" fill="var(--build)" />
+  <circle class="lens-buy" cx="300" cy="150" r="140" fill="var(--buy)" />
+  <g class="lens-label">
+    <text x="88" y="156" fill="#fff" text-anchor="middle">{labels.build}</text>
+    <text x="372" y="156" fill="var(--ink)" text-anchor="middle">{labels.buy}</text>
+  </g>
+</svg>

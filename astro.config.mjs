@@ -10,6 +10,9 @@ export default defineConfig({
   site,
   base,
   output: 'static',
-  integrations: [mdx(), sitemap()],
+  trailingSlash: 'always',
+  i18n: { defaultLocale: 'en', locales: ['en', 'ru'], routing: { prefixDefaultLocale: false } },
+  redirects: { '/leadership/': `${base ?? ''}/approach/`, '/knowledge/': `${base ?? ''}/` },
+  integrations: [mdx(), sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', ru: 'ru' } } })],
   markdown: { shikiConfig: { theme: 'github-dark' } },
 });

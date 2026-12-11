@@ -1,11 +1,66 @@
 ---
+import '@fontsource-variable/unbounded';
+import '@fontsource/golos-text/400.css';
+import '@fontsource/golos-text/500.css';
+import '@fontsource/golos-text/600.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { sitePath } from '../lib/paths';
-interface Props { title:string; description:string; image?:string; noindex?:boolean }
-const {title,description,image='/og/default.svg',noindex=false}=Astro.props;
-const canonical=new URL(Astro.url.pathname,Astro.site);
-const plausible=import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+import { sitePath, pagePath, type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+import { socials } from '../data/site';
+
+interface Props { lang: Lang; title: string; description?: string; noindex?: boolean }
+const { lang, title, description, noindex = false } = Astro.props;
+const d = t(lang);
+const desc = description ?? d.meta.defaultDescription;
+const path = pagePath(Astro.url.pathname);
+const abs = (l: Lang) => new URL(sitePath(l === 'ru' ? `/ru${path}` : path), Astro.site).toString();
+const canonical = abs(lang);
+const ogImage = new URL(sitePath(`/og/${lang}.png`), Astro.site).toString();
+const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Yevgeniy Neverov',
+  alternateName: ['Eugene Neverov', 'Евгений Неверов'],
+  url: abs('en'),
+  jobTitle: 'Product & Platform Leader',
+  sameAs: socials.map((s) => s.url),
+};
 ---
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><link rel="icon" href={sitePath('/favicon.svg')}/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>{noindex&&<meta name="robots" content="noindex,nofollow"/>}<meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL(sitePath(image), Astro.site)}/><meta name="twitter:card" content="summary_large_image"/>{plausible&&<script defer data-domain={plausible} src="https://plausible.io/js/script.js"></script>}<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Yevgeniy Neverov',alternateName:'Eugene Neverov',url:Astro.site?.toString(),jobTitle:'Product & Platform Leader',sameAs:['https://www.linkedin.com/in/yevgeniyvneverov/']})}/></head><body><Header/><main><slot/></main><Footer/></body></html>
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={abs('en')} />
+    <link rel="alternate" hreflang="ru" href={abs('ru')} />
+    <link rel="alternate" hreflang="x-default" href={abs('en')} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#f3f5f7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={d.meta.siteName} />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    {cfToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
+    {plausible && <script defer data-domain={plausible} src="https://plausible.io/js/script.js"></script>}
+  </head>
+  <body>
+    <Header lang={lang} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>

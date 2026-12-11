@@ -1,7 +1,4 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { sitePath } from '../lib/paths';
+import View from '../views/NotFound.astro';
 ---
-<BaseLayout title="Page not found — Yevgeniy Neverov" description="The requested page could not be found." noindex={true}>
-  <section class="hero"><div class="container"><p class="eyebrow">404</p><h1>Page not found.</h1><p class="lead">The page may have moved or may not exist.</p><a class="button primary" href={sitePath('/')}>Return home</a></div></section>
-</BaseLayout>
+<View lang="en" />

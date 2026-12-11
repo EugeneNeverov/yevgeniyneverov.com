@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { sitePath, type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+import { portrait } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).about;
+---
+<BaseLayout lang={lang} title={d.title} description={d.description}>
+  <section class="page-hero">
+    <div class="container" style={portrait ? 'display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:end' : undefined}>
+      <div><h1 style="max-width:20ch">{d.h1}</h1><p class="lead">{d.lead}</p></div>
+      {portrait && <img class="portrait" src={sitePath(portrait)} alt={t(lang).meta.siteName} />}
+    </div>
+  </section>
+  <section class="section" style="padding-top:0" aria-labelledby="career">
+    <div class="container">
+      <h2 id="career" class="section-head">{d.careerTitle}</h2>
+      <ol class="timeline">
+        {d.career.map(([when, company, role, text]) => <li><p class="when">{when}</p><div><h3>{company}</h3><p class="role">{role}</p><p class="measure">{text}</p></div></li>)}
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container principles">
+      <div><h3>{d.communityTitle}</h3><p>{d.community}</p></div>
+      <div><h3>{d.nameTitle}</h3><p>{d.name}</p></div>
+    </div>
+  </section>
+  <ContactBand lang={lang} />
+</BaseLayout>

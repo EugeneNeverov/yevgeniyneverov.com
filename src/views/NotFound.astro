@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { langPath, type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).notFound;
+---
+<BaseLayout lang={lang} title={d.title} noindex>
+  <section class="page-hero"><div class="container"><h1>{d.h1}</h1><p class="lead">{d.lead}</p><div class="actions" style="margin-top:32px"><a class="button solid" href={langPath(lang, '/')}>{d.cta}</a></div></div></section>
+</BaseLayout>

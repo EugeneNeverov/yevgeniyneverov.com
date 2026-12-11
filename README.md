@@ -34,20 +34,17 @@ The workflow in `.github/workflows/deploy.yml`:
 
 After creating `EugeneNeverov/yevgeniyneverov.com`, set **Settings → Pages → Source** to **GitHub Actions**.
 
-## Contact form
+## Content
 
-GitHub Pages is static. The contact form sends requests to a separate Cloudflare Worker in `worker/`, which stores qualified inbound opportunities in Notion. Never expose the Notion token in Astro public variables.
+- Contacts, social links, partners, portrait and testimonials: `src/data/site.ts`.
+- All interface copy in English and Russian: `src/i18n/ui.ts`.
+- Case studies: `src/content/work/en/` and `src/content/work/ru/` (same `page` value links the two languages).
+- Partner logos: put files in `public/logos/` and set `logo` in `src/data/site.ts`.
+- Portrait: put the photo in `public/` and set `portrait` in `src/data/site.ts`.
+- Open Graph images: `python3 scripts/make-og.py` regenerates `public/og/en.png` and `public/og/ru.png`.
 
-Required Worker secrets:
-
-- `NOTION_TOKEN`
-- `NOTION_DATA_SOURCE_ID`
-- `ALLOWED_ORIGIN`
-
-Public Astro variable:
-
-- `PUBLIC_CONTACT_ENDPOINT`
+English lives at the site root, Russian under `/ru/`.
 
 ## Analytics
 
-Set `PUBLIC_PLAUSIBLE_DOMAIN` only after Plausible is configured. The MVP intentionally avoids advertising pixels and non-essential cookies.
+Set the repository variable `PUBLIC_CF_ANALYTICS_TOKEN` (Cloudflare Web Analytics, free) or `PUBLIC_PLAUSIBLE_DOMAIN` (Plausible) to enable cookieless analytics. The MVP intentionally avoids advertising pixels and non-essential cookies.

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).advisory;
+---
+<BaseLayout lang={lang} title={d.title} description={d.description}>
+  <section class="page-hero"><div class="container"><h1 style="max-width:20ch">{d.h1}</h1><p class="lead">{d.lead}</p></div></section>
+  <section class="section" style="padding-top:0" aria-labelledby="formats">
+    <div class="container">
+      <h2 id="formats" class="section-head">{d.formatsTitle}</h2>
+      <div class="formats">
+        {d.formats.map((f) => <article class="format"><h3>{f.title}</h3><p>{f.text}</p><p class="fit">{f.fit}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="expertise">
+    <div class="container two-col">
+      <h2 id="expertise">{d.expertiseTitle}</h2>
+      <ul class="checklist">{d.expertise.map((e) => <li>{e}</li>)}</ul>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="steps">
+    <div class="container">
+      <h2 id="steps" class="section-head">{d.stepsTitle}</h2>
+      <ol class="steps">{d.steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+    </div>
+  </section>
+  <ContactBand lang={lang} title={d.cta} text={d.ctaText} />
+</BaseLayout>

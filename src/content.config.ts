@@ -4,6 +4,8 @@ import { glob } from 'astro/loaders';
 const work = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/work' }),
   schema: z.object({
+    lang: z.enum(['en', 'ru']),
+    page: z.string(),
     title: z.string(),
     summary: z.string(),
     company: z.string(),

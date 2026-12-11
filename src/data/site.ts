@@ -1,0 +1,50 @@
+// Single source of truth for contacts, social links, partners and testimonials.
+
+export const contact = {
+  email: 'yev.neverov@gmail.com',
+};
+
+export const socials = [
+  { id: 'linkedin', label: 'LinkedIn', handle: 'yevgeniyvneverov', url: 'https://www.linkedin.com/in/yevgeniyvneverov/' },
+  { id: 'telegram', label: 'Telegram', handle: '@eugene_neverov', url: 'https://t.me/eugene_neverov' },
+  { id: 'x', label: 'X', handle: '@eugene_neverov', url: 'https://x.com/eugene_neverov' },
+  { id: 'instagram', label: 'Instagram', handle: '@eugene_neverov', url: 'https://www.instagram.com/eugene_neverov/' },
+] as const;
+
+export const linkedinRecommendations = 'https://www.linkedin.com/in/yevgeniyvneverov/details/recommendations/';
+
+/**
+ * Companies and partners. Add `logo` (path under /public, e.g. '/logos/nvidia.svg')
+ * once approved logo files are available; until then the name is shown as text.
+ */
+export const partners: { name: string; logo?: string }[] = [
+  { name: 'Xsolla' },
+  { name: 'RedPad Games' },
+  { name: 'NVIDIA' },
+  { name: 'Epic Games' },
+  { name: 'AWS' },
+  { name: 'Dar' },
+];
+
+/** Portrait. Set to a path under /public (e.g. '/photo.jpg') once the photo is added. */
+export const portrait: string | null = null;
+
+/** Recommendations from LinkedIn, quoted in the original English. */
+export const testimonials = [
+  {
+    name: 'Gennady Klyachman',
+    role: 'Product Director, Xsolla Publishing Suite',
+    relation: { en: 'Managed Yevgeniy directly', ru: 'Был непосредственным руководителем' },
+    date: '2026-11-21',
+    quote:
+      'I managed Eugene at Xsolla, and what I valued most was how reliable he was: when he took something on, I knew it would get done, and he was always the first to jump in when a teammate needed help. He knows D2C for games and the PC market inside out, and he’s genuinely skilled with AI tools, which he uses to get real work done rather than for show.',
+  },
+  {
+    name: 'Tatiana Shatskaya',
+    role: 'Publishing and Marketing Director, RedPad Games',
+    relation: { en: 'Worked on the same team', ru: 'Работали в одной команде' },
+    date: '2024-02-26',
+    quote:
+      'Eugene has consistently demonstrated a remarkable ability to lead our product strategy with creativity, insight, and agility. […] Eugene is not only a skilled leader but also a dedicated mentor who invests in the growth and development of their team members.',
+  },
+];

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { langPath, type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang; item: CollectionEntry<'work'> }
+const { lang, item } = Astro.props;
+const d = t(lang).work;
+const { Content } = await render(item);
+const w = item.data;
+---
+<BaseLayout lang={lang} title={`${w.title} — ${t(lang).meta.siteName}`} description={w.summary}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="small" style="margin-bottom:24px"><a href={langPath(lang, '/work/')}>{d.back}</a></p>
+      <h1 style="max-width:22ch">{w.title}</h1>
+      <p class="lead">{w.summary}</p>
+      <dl class="case-meta">
+        <div><dt>{d.company}</dt><dd>{w.company}</dd></div>
+        <div><dt>{d.role}</dt><dd>{w.role}</dd></div>
+        <div><dt>{d.period}</dt><dd>{w.period}</dd></div>
+      </dl>
+      <ul class="tags" style="margin-top:24px">{w.capabilities.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+  {w.metrics.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="container"><dl class="facts">{w.metrics.map((m) => <div class="fact"><dt>{m.value}</dt><dd>{m.label}</dd></div>)}</dl></div>
+    </section>
+  )}
+  <section class="section" style="padding-top:0"><article class="container prose"><Content /></article></section>
+  <ContactBand lang={lang} />
+</BaseLayout>
