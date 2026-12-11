@@ -1,9 +1,11 @@
 ---
 lang: en
 page: multi-product-commercial-growth
+metaTitle: "DAR: seven products and +30% revenue"
+metaDescription: "Strategy across seven DAR products and a bank-connected loyalty ecosystem: +50% transactions and +30% revenue during the engagement."
 title: "Strategy for seven products and a loyalty ecosystem that grew revenue"
 summary: "Strategy across seven e-commerce, fintech and education products, and a banking-connected loyalty ecosystem that grew transactions by 50% and revenue by 30%."
-company: "Dar"
+company: "DAR"
 role: "Senior Marketing Manager, Strategic Office"
 period: "2018 — 2019"
 capabilities: ["Multi-product strategy", "Go-to-market", "Commercial growth", "Operating model"]

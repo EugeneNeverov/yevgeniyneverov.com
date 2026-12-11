@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const d = t(lang).work;
 const items = (await getCollection('work', ({ data }) => data.lang === lang && !data.draft)).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout lang={lang} title={d.title} description={d.description}>
+<BaseLayout lang={lang} title={d.title} description={d.description} pageType="CollectionPage" schema={[{ '@type': 'ItemList', itemListElement: items.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.data.title, url: new URL(langPath(lang, `/work/${w.data.page}/`), Astro.site).toString() })) }]}>
   <section class="page-hero"><div class="container"><h1>{d.h1}</h1><p class="lead">{d.lead}</p></div></section>
   <section class="section" style="padding-top:0">
     <div class="container">

@@ -45,6 +45,13 @@ After creating `EugeneNeverov/yevgeniyneverov.com`, set **Settings → Pages →
 
 English lives at the site root, Russian under `/ru/`.
 
+## SEO and AI search
+
+- Structured data (schema.org JSON-LD graph: WebSite, Person, page type, plus Article, Service, FAQPage, BreadcrumbList where relevant) is built in `src/layouts/BaseLayout.astro`.
+- `/llms.txt` is generated from site data for AI assistants and answer engines.
+- Search Console and Yandex Webmaster: set repository variables `PUBLIC_GOOGLE_SITE_VERIFICATION` / `PUBLIC_YANDEX_VERIFICATION`, then submit `sitemap-index.xml`.
+- `robots.txt` is only read by crawlers at the host root, so it takes effect once a custom domain is connected.
+
 ## Analytics
 
 Set the repository variable `PUBLIC_CF_ANALYTICS_TOKEN` (Cloudflare Web Analytics, free) or `PUBLIC_PLAUSIBLE_DOMAIN` (Plausible) to enable cookieless analytics. The MVP intentionally avoids advertising pixels and non-essential cookies.

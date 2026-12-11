@@ -8,26 +8,73 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { sitePath, pagePath, type Lang } from '../lib/paths';
 import { t } from '../i18n/ui';
-import { socials } from '../data/site';
+import { socials, contact, portrait, knowsAbout, pastOrganizations } from '../data/site';
 
-interface Props { lang: Lang; title: string; description?: string; noindex?: boolean }
-const { lang, title, description, noindex = false } = Astro.props;
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  /** schema.org type of this page: ProfilePage for home/about, AboutPage, ContactPage, CollectionPage, WebPage… */
+  pageType?: string;
+  /** Extra schema.org nodes for this page (Article, Service, FAQPage, BreadcrumbList…). */
+  schema?: Record<string, unknown>[];
+  ogType?: 'website' | 'article' | 'profile';
+}
+const { lang, title, description, noindex = false, pageType = 'WebPage', schema = [], ogType = 'website' } = Astro.props;
 const d = t(lang);
 const desc = description ?? d.meta.defaultDescription;
 const path = pagePath(Astro.url.pathname);
-const abs = (l: Lang) => new URL(sitePath(l === 'ru' ? `/ru${path}` : path), Astro.site).toString();
+const abs = (l: Lang, p = path) => new URL(sitePath(l === 'ru' ? `/ru${p}` : p), Astro.site).toString();
 const canonical = abs(lang);
+const home = abs('en', '/');
 const ogImage = new URL(sitePath(`/og/${lang}.png`), Astro.site).toString();
 const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
-const person = {
+const gsc = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const ywm = import.meta.env.PUBLIC_YANDEX_VERIFICATION;
+const personId = `${home}#person`;
+const graph = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Yevgeniy Neverov',
-  alternateName: ['Eugene Neverov', 'Евгений Неверов'],
-  url: abs('en'),
-  jobTitle: 'Product & Platform Leader',
-  sameAs: socials.map((s) => s.url),
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      url: home,
+      name: 'Yevgeniy Neverov',
+      inLanguage: ['en', 'ru'],
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Yevgeniy Neverov',
+      givenName: 'Yevgeniy',
+      familyName: 'Neverov',
+      alternateName: ['Eugene Neverov', 'Евгений Неверов'],
+      url: home,
+      image: new URL(sitePath(portrait ?? '/og/en.png'), Astro.site).toString(),
+      email: `mailto:${contact.email}`,
+      jobTitle: 'Product leader, Head of Product / CPO and fractional CPO',
+      description: d.meta.defaultDescription,
+      address: { '@type': 'PostalAddress', addressCountry: 'CY' },
+      knowsAbout: knowsAbout,
+      alumniOf: pastOrganizations.map((name) => ({ '@type': 'Organization', name })),
+      sameAs: socials.map((s) => s.url),
+    },
+    {
+      '@type': pageType,
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description: desc,
+      inLanguage: lang,
+      isPartOf: { '@id': `${home}#website` },
+      ...(pageType === 'ProfilePage' ? { mainEntity: { '@id': personId } } : { about: { '@id': personId } }),
+      primaryImageOfPage: ogImage,
+    },
+    ...schema,
+  ],
 };
 ---
 <!doctype html>
@@ -38,13 +85,15 @@ const person = {
     <link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={desc} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={abs('en')} />
-    <link rel="alternate" hreflang="ru" href={abs('ru')} />
-    <link rel="alternate" hreflang="x-default" href={abs('en')} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={abs('en')} />}
+    {!noindex && <link rel="alternate" hreflang="ru" href={abs('ru')} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={abs('en')} />}
+    <link rel="alternate" type="text/plain" title="llms.txt" href={sitePath('/llms.txt')} />
+    <meta name="author" content={d.meta.siteName} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#f3f5f7" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={d.meta.siteName} />
     <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
     <meta property="og:title" content={title} />
@@ -53,13 +102,17 @@ const person = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${d.meta.siteName}, ${d.meta.jobTitle}`} />
+    <meta property="og:locale:alternate" content={lang === 'ru' ? 'en_US' : 'ru_RU'} />
+    {gsc && <meta name="google-site-verification" content={gsc} />}
+    {ywm && <meta name="yandex-verification" content={ywm} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     {cfToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
     {plausible && <script defer data-domain={plausible} src="https://plausible.io/js/script.js"></script>}
   </head>
   <body>
-    <Header lang={lang} />
+    <Header lang={lang} hideSwitch={noindex} />
     <main id="main"><slot /></main>
     <Footer lang={lang} />
   </body>

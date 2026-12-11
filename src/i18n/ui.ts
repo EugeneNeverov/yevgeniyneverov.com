@@ -24,10 +24,10 @@ const en = {
     privacy: 'Privacy',
   },
   home: {
-    title: 'Yevgeniy Neverov — Product & Platform Leader',
+    title: 'Yevgeniy Neverov — Product Leader, CPO & Fractional CPO',
     role: 'Product & Platform Leader, former CPO and co-founder',
     h1: 'I lead product through two lenses: what a team can build, and what a customer will buy.',
-    lead: '12+ years across GameTech, fintech and B2B platforms. Today I run platform roadmaps at Xsolla; before that I co-founded RedPad Games and led its product for six and a half years.',
+    lead: '12+ years across GameTech, fintech and B2B platforms. Most recently I owned the Launcher Platform roadmap at Xsolla; before that I co-founded RedPad Games and led its product for six and a half years. Now open to Head of Product and CPO roles, and to fractional work.',
     pathsTitle: 'Two ways to work together',
     paths: [
       {
@@ -115,12 +115,20 @@ const en = {
       ['Proposal', 'A written scope with deliverables, schedule and price.'],
       ['Work', 'Async-first, with written updates and a small number of focused meetings.'],
     ],
+    faqTitle: 'Questions founders usually ask',
+    faq: [
+      ['What is a fractional CPO?', 'A senior product leader who works with your company part-time, for a set number of days per month. You get CPO-level decisions on strategy, roadmap and team without a full-time executive hire.'],
+      ['Who do you work with?', 'Founders, CEOs and executive teams in games and GameTech, B2B platforms and digital commerce, and investors who need product due diligence.'],
+      ['Do you work remotely?', 'Yes. I am based in Cyprus and work remotely with teams across time zones, async-first, with a small number of focused calls.'],
+      ['Are you open to a full-time role?', 'Yes. I am open to Head of Product and CPO roles as well as fractional engagements.'],
+      ['How do we start?', 'Email me or write on LinkedIn or Telegram with a few lines about the company, the problem and your timeline. We follow up with a 30-minute call and a written proposal.'],
+    ],
     cta: 'Send a brief',
     ctaText: 'A few lines are enough: the company, the problem and when you need it solved.',
   },
   approach: {
     title: 'Approach — Yevgeniy Neverov',
-    description: 'Product leadership principles, operating model and decision-making approach.',
+    description: 'How Yevgeniy Neverov leads product: outcome-based roadmaps, builder-and-buyer decisions, explicit ownership and written context.',
     h1: 'Clear decisions, explicit trade-offs, accountable execution.',
     lead: 'Most product problems are decision problems. My job is to make the important decisions visible, owned and grounded in what both the team and the customer need.',
     principles: [
@@ -140,14 +148,14 @@ const en = {
   },
   about: {
     title: 'About — Yevgeniy Neverov',
-    description: 'Biography and career of product and platform leader Yevgeniy Neverov.',
+    description: 'Yevgeniy Neverov: product leader with 12+ years in GameTech, fintech and B2B platforms. Ex-Xsolla, co-founder and CPO of RedPad Games. Based in Cyprus.',
     h1: 'Product, business and technology, treated as one system.',
     lead: 'I am a product leader with 12+ years across digital products, B2B platforms, GameTech, fintech and company building. I am based in Cyprus and work with teams across time zones.',
     careerTitle: 'Career',
     career: [
-      ['2024 — now', 'Xsolla', 'Product Owner, Launcher Platform', 'Roadmap and cross-product prioritization for a global gaming commerce platform, aligned across ten departments.'],
+      ['2024 — Oct 2026', 'Xsolla', 'Product Owner, Launcher Platform', 'Roadmap and cross-product prioritization for the launcher of a global gaming commerce platform, aligned across ten departments.'],
       ['2017 — 2024', 'RedPad Games', 'CPO and co-founder', 'Product portfolio, P&L, monetization, publishing and GTM. Helped raise $3M+ and build a team of about 70; partnerships with NVIDIA, Epic Games and AWS.'],
-      ['2018 — 2019', 'Dar', 'Senior Marketing Manager, Strategic Office', 'Strategy across seven digital products; a banking-connected loyalty ecosystem with +50% transactions and +30% revenue.'],
+      ['2018 — 2019', 'DAR', 'Senior Marketing Manager, Strategic Office', 'Strategy across seven digital products; a banking-connected loyalty ecosystem with +50% transactions and +30% revenue.'],
     ],
     communityTitle: 'Community',
     community: 'Mentor at IGDA, and a contributor to professional and educational communities in game development and product management.',
@@ -156,7 +164,7 @@ const en = {
   },
   contact: {
     title: 'Contact — Yevgeniy Neverov',
-    description: 'Email, LinkedIn and Telegram for executive roles, fractional CPO work and advisory.',
+    description: 'Contact Yevgeniy Neverov about Head of Product or CPO roles, fractional CPO work or product advisory: email, LinkedIn, Telegram.',
     h1: 'Let’s talk.',
     lead: 'Email or message me on any of the channels below. I reply within two working days.',
     emailLabel: 'Email',
@@ -170,7 +178,7 @@ const en = {
   },
   privacy: {
     title: 'Privacy — Yevgeniy Neverov',
-    description: 'Privacy information for this website.',
+    description: 'Privacy on Yevgeniy Neverov’s website: no forms, no cookies, cookieless analytics only, and how to ask for your data to be deleted.',
     h1: 'Privacy',
     body: [
       ['What this site collects', 'This site has no forms and sets no cookies. If you write to me by email or a messenger, I use your message only to reply and follow up.'],
@@ -210,10 +218,10 @@ const ru: Dict = {
     privacy: 'Конфиденциальность',
   },
   home: {
-    title: 'Евгений Неверов — продуктовый лидер',
+    title: 'Евгений Неверов — продуктовый лидер, CPO и fractional CPO',
     role: 'Продуктовый лидер, бывший CPO и сооснователь',
     h1: 'Я веду продукт через две линзы: что команда может построить и за что клиент готов заплатить.',
-    lead: 'Больше 12 лет в GameTech, финтехе и B2B-платформах. Сейчас отвечаю за роадмап платформы в Xsolla, до этого шесть с половиной лет был CPO и сооснователем RedPad Games.',
+    lead: 'Больше 12 лет в GameTech, финтехе и B2B-платформах. До недавнего времени отвечал за роадмап Launcher Platform в Xsolla, до этого шесть с половиной лет был CPO и сооснователем RedPad Games. Сейчас открыт к ролям Head of Product и CPO и к работе в формате fractional.',
     pathsTitle: 'Два формата работы',
     paths: [
       {
@@ -301,12 +309,20 @@ const ru: Dict = {
       ['Предложение', 'Письменный скоуп: результаты, график и стоимость.'],
       ['Работа', 'В основном асинхронно, с письменными апдейтами и небольшим числом предметных встреч.'],
     ],
+    faqTitle: 'Частые вопросы',
+    faq: [
+      ['Что такое fractional CPO?', 'Опытный продуктовый руководитель, который работает с компанией part-time — фиксированное число дней в месяц. Вы получаете решения уровня CPO по стратегии, роадмапу и команде без найма топ-менеджера в штат.'],
+      ['С кем вы работаете?', 'С основателями, CEO и топ-командами в играх и GameTech, B2B-платформах и цифровой коммерции, а также с инвесторами, которым нужен продуктовый due diligence.'],
+      ['Вы работаете удалённо?', 'Да. Я живу на Кипре и работаю удалённо с командами в разных часовых поясах, в основном асинхронно и с небольшим числом предметных созвонов.'],
+      ['Вы открыты к работе в штате?', 'Да. Я открыт к ролям Head of Product и CPO, а также к формату fractional.'],
+      ['Как начать?', 'Напишите на почту, в LinkedIn или Telegram несколько строк о компании, задаче и сроках. Дальше — созвон на 30 минут и письменное предложение.'],
+    ],
     cta: 'Отправить бриф',
     ctaText: 'Достаточно нескольких строк: компания, задача и к какому сроку её нужно решить.',
   },
   approach: {
     title: 'Подход — Евгений Неверов',
-    description: 'Принципы продуктового лидерства, операционная модель и подход к принятию решений.',
+    description: 'Как Евгений Неверов руководит продуктом: роадмап от результата, решения с точки зрения команды и клиента, явные владельцы и письменный контекст.',
     h1: 'Ясные решения, явные компромиссы, ответственное исполнение.',
     lead: 'Большинство продуктовых проблем — это проблемы решений. Моя задача — сделать важные решения видимыми, закреплёнными за владельцами и основанными на том, что нужно и команде, и клиенту.',
     principles: [
@@ -326,14 +342,14 @@ const ru: Dict = {
   },
   about: {
     title: 'Обо мне — Евгений Неверов',
-    description: 'Биография и карьера продуктового лидера Евгения Неверова.',
+    description: 'Евгений Неверов — продуктовый лидер, 12+ лет в GameTech, финтехе и B2B-платформах. Ex-Xsolla, сооснователь и CPO RedPad Games. Живёт на Кипре.',
     h1: 'Продукт, бизнес и технологии как одна система.',
     lead: 'Я продуктовый лидер с опытом больше 12 лет в цифровых продуктах, B2B-платформах, GameTech, финтехе и построении компаний. Живу на Кипре и работаю с командами в разных часовых поясах.',
     careerTitle: 'Карьера',
     career: [
-      ['2024 — сейчас', 'Xsolla', 'Product Owner, Launcher Platform', 'Роадмап и кросс-продуктовая приоритизация глобальной платформы игровой коммерции, согласование с десятью отделами.'],
+      ['2024 — окт. 2026', 'Xsolla', 'Product Owner, Launcher Platform', 'Роадмап и кросс-продуктовая приоритизация лаунчера глобальной платформы игровой коммерции, согласование с десятью отделами.'],
       ['2017 — 2024', 'RedPad Games', 'CPO и сооснователь', 'Продуктовый портфель, P&L, монетизация, паблишинг и GTM. Помог привлечь $3M+ и собрать команду около 70 человек; партнёрства с NVIDIA, Epic Games и AWS.'],
-      ['2018 — 2019', 'Dar', 'Senior Marketing Manager, Strategic Office', 'Стратегия семи цифровых продуктов; банковская программа лояльности: +50% транзакций и +30% выручки.'],
+      ['2018 — 2019', 'DAR', 'Senior Marketing Manager, Strategic Office', 'Стратегия семи цифровых продуктов; банковская программа лояльности: +50% транзакций и +30% выручки.'],
     ],
     communityTitle: 'Сообщество',
     community: 'Ментор IGDA, участвую в профессиональных и образовательных сообществах в геймдеве и продакт-менеджменте.',
@@ -342,7 +358,7 @@ const ru: Dict = {
   },
   contact: {
     title: 'Контакты — Евгений Неверов',
-    description: 'Почта, LinkedIn и Telegram: executive-роли, fractional CPO и консалтинг.',
+    description: 'Связаться с Евгением Неверовым по поводу роли Head of Product или CPO, работы fractional CPO или продуктового консалтинга: почта, LinkedIn, Telegram.',
     h1: 'Давайте поговорим.',
     lead: 'Напишите на почту или в любой из каналов ниже. Отвечаю в течение двух рабочих дней.',
     emailLabel: 'Почта',
@@ -356,7 +372,7 @@ const ru: Dict = {
   },
   privacy: {
     title: 'Конфиденциальность — Евгений Неверов',
-    description: 'Информация о конфиденциальности на этом сайте.',
+    description: 'Конфиденциальность на сайте Евгения Неверова: без форм и cookie, только аналитика без cookie, и как попросить удалить ваши данные.',
     h1: 'Конфиденциальность',
     body: [
       ['Что собирает сайт', 'На сайте нет форм и cookie. Если вы пишете мне на почту или в мессенджер, я использую ваше сообщение только для ответа и дальнейшей переписки.'],

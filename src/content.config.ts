@@ -6,6 +6,8 @@ const work = defineCollection({
   schema: z.object({
     lang: z.enum(['en', 'ru']),
     page: z.string(),
+    metaTitle: z.string().optional(),
+    metaDescription: z.string().optional(),
     title: z.string(),
     summary: z.string(),
     company: z.string(),

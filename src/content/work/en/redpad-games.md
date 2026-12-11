@@ -1,6 +1,8 @@
 ---
 lang: en
 page: company-building-product-portfolio
+metaTitle: "RedPad Games: co-founder and CPO"
+metaDescription: "Yevgeniy Neverov as CPO and co-founder of RedPad Games: product portfolio, P&L, publishing, $3M+ raised and a team of about 70."
 title: "Co-founding a games company and building its product organization"
 summary: "Six and a half years as CPO and co-founder: product portfolio, P&L, monetization, publishing and fundraising, from a small team to an organization of about 70 people."
 company: "RedPad Games"

@@ -17,13 +17,13 @@ export const linkedinRecommendations = 'https://www.linkedin.com/in/yevgeniyvnev
  * Companies and partners. `height` balances the logos optically (px).
  * Logos are trademarks of their owners and are shown to indicate past work and partnerships.
  */
-export const partners: { name: string; logo?: string; height?: number }[] = [
-  { name: 'Xsolla', logo: '/logos/xsolla.svg', height: 22 },
-  { name: 'RedPad Games', logo: '/logos/redpad-games.png', height: 44 },
-  { name: 'NVIDIA', logo: '/logos/nvidia.svg', height: 26 },
-  { name: 'Epic Games', logo: '/logos/epic-games.svg', height: 42 },
-  { name: 'AWS', logo: '/logos/aws.svg', height: 32 },
-  { name: 'DAR', logo: '/logos/dar.png', height: 24 },
+export const partners: { name: string; logo?: string; height?: number; ratio?: number }[] = [
+  { name: 'Xsolla', logo: '/logos/xsolla.svg', height: 22, ratio: 4.59 },
+  { name: 'RedPad Games', logo: '/logos/redpad-games.png', height: 44, ratio: 1.42 },
+  { name: 'NVIDIA', logo: '/logos/nvidia.svg', height: 26, ratio: 5.47 },
+  { name: 'Epic Games', logo: '/logos/epic-games.svg', height: 42, ratio: 1 },
+  { name: 'AWS', logo: '/logos/aws.svg', height: 32, ratio: 1.67 },
+  { name: 'DAR', logo: '/logos/dar.png', height: 24, ratio: 2.73 },
 ];
 
 /** Photos under /public/photos. */
@@ -50,3 +50,23 @@ export const testimonials = [
       'Eugene has consistently demonstrated a remarkable ability to lead our product strategy with creativity, insight, and agility. […] Eugene is not only a skilled leader but also a dedicated mentor who invests in the growth and development of their team members.',
   },
 ];
+
+/** Topics for structured data (schema.org knowsAbout). */
+export const knowsAbout = [
+  'Product management',
+  'Product strategy',
+  'Product portfolio management',
+  'Product operations',
+  'Fractional CPO',
+  'Platform strategy',
+  'Game publishing',
+  'Direct-to-consumer (D2C) monetization for games',
+  'PC games market',
+  'GameTech',
+  'Fintech',
+  'Go-to-market strategy',
+  'Fundraising',
+];
+
+/** Past organizations (schema.org alumniOf). */
+export const pastOrganizations = ['Xsolla', 'RedPad Games', 'DAR'];

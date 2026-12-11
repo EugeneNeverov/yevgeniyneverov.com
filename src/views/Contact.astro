@@ -7,7 +7,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang).contact;
 ---
-<BaseLayout lang={lang} title={d.title} description={d.description}>
+<BaseLayout lang={lang} title={d.title} description={d.description} pageType="ContactPage">
   <section class="page-hero"><div class="container"><h1>{d.h1}</h1><p class="lead">{d.lead}</p></div></section>
   <section class="section" style="padding-top:0">
     <div class="container">

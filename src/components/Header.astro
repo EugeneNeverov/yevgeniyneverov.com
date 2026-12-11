@@ -1,8 +1,8 @@
 ---
 import { langPath, pagePath, type Lang } from '../lib/paths';
 import { t } from '../i18n/ui';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; hideSwitch?: boolean }
+const { lang, hideSwitch = false } = Astro.props;
 const d = t(lang);
 const current = pagePath(Astro.url.pathname);
 const other: Lang = lang === 'en' ? 'ru' : 'en';
@@ -25,7 +25,7 @@ const isCurrent = (href: string) => current === href || (href !== '/' && current
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">{d.nav.menu}</button>
     <nav class="nav-links" id="primary-nav" aria-label="Primary">
       {links.map(([label, href]) => <a href={langPath(lang, href)} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>)}
-      <a class="lang" href={langPath(other, current)} hreflang={other} lang={other}>{other.toUpperCase()}<span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, {d.nav.switchTo}</span></a>
+      {!hideSwitch && <a class="lang" href={langPath(other, current)} hreflang={other} lang={other}>{other.toUpperCase()}<span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, {d.nav.switchTo}</span></a>}
     </nav>
   </div>
 </header>

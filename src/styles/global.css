@@ -249,3 +249,9 @@ ul.partners { padding: 0; margin: 20px 0 0; }
   .section-head { flex-direction: column; align-items: start; }
   .case-meta { grid-template-columns: 1fr; }
 }
+
+/* FAQ */
+.faq { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.faq div { padding-block: 20px; border-bottom: 1px solid var(--rule); }
+.faq dt { font-weight: 600; margin-bottom: 6px; }
+.faq dd { margin: 0; color: var(--slate); max-width: 42em; }

@@ -9,8 +9,30 @@ const { lang, item } = Astro.props;
 const d = t(lang).work;
 const { Content } = await render(item);
 const w = item.data;
+const url = new URL(langPath(lang, `/work/${w.page}/`), Astro.site).toString();
+const homeUrl = new URL(langPath('en', '/'), Astro.site).toString();
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: w.title,
+    description: w.summary,
+    inLanguage: lang,
+    author: { '@id': `${homeUrl}#person` },
+    about: [{ '@type': 'Organization', name: w.company }, ...w.capabilities.map((c) => ({ '@type': 'Thing', name: c }))],
+    mainEntityOfPage: url,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t(lang).meta.siteName, item: new URL(langPath(lang, '/'), Astro.site).toString() },
+      { '@type': 'ListItem', position: 2, name: d.h1, item: new URL(langPath(lang, '/work/'), Astro.site).toString() },
+      { '@type': 'ListItem', position: 3, name: w.title, item: url },
+    ],
+  },
+];
 ---
-<BaseLayout lang={lang} title={`${w.title} — ${t(lang).meta.siteName}`} description={w.summary}>
+<BaseLayout lang={lang} title={`${w.metaTitle ?? w.title} | ${t(lang).meta.siteName}`} description={w.metaDescription ?? w.summary} ogType="article" schema={schema}>
   <section class="page-hero">
     <div class="container">
       <p class="small" style="margin-bottom:24px"><a href={langPath(lang, '/work/')}>{d.back}</a></p>

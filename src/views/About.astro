@@ -8,7 +8,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang).about;
 ---
-<BaseLayout lang={lang} title={d.title} description={d.description}>
+<BaseLayout lang={lang} title={d.title} description={d.description} pageType="AboutPage" ogType="profile">
   <section class="page-hero">
     <div class="container about-hero" style={portrait ? 'display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:end' : undefined}>
       <div><h1 style="max-width:20ch">{d.h1}</h1><p class="lead">{d.lead}</p></div>

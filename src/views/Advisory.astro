@@ -1,13 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactBand from '../components/ContactBand.astro';
-import { type Lang } from '../lib/paths';
+import { langPath, type Lang } from '../lib/paths';
 import { t } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang).advisory;
+const homeUrl = new URL(langPath('en', '/'), Astro.site).toString();
+const schema = [
+  {
+    '@type': 'Service',
+    name: lang === 'ru' ? 'Fractional CPO и продуктовый консалтинг' : 'Fractional CPO and product advisory',
+    serviceType: 'Fractional Chief Product Officer',
+    provider: { '@id': `${homeUrl}#person` },
+    areaServed: 'Worldwide',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: d.formatsTitle,
+      itemListElement: d.formats.map((f) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: f.title, description: f.text } })),
+    },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
 ---
-<BaseLayout lang={lang} title={d.title} description={d.description}>
+<BaseLayout lang={lang} title={d.title} description={d.description} schema={schema}>
   <section class="page-hero"><div class="container"><h1 style="max-width:20ch">{d.h1}</h1><p class="lead">{d.lead}</p></div></section>
   <section class="section" style="padding-top:0" aria-labelledby="formats">
     <div class="container">
@@ -27,6 +46,12 @@ const d = t(lang).advisory;
     <div class="container">
       <h2 id="steps" class="section-head">{d.stepsTitle}</h2>
       <ol class="steps">{d.steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="faq">
+    <div class="container two-col">
+      <h2 id="faq">{d.faqTitle}</h2>
+      <dl class="faq">{d.faq.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
     </div>
   </section>
   <ContactBand lang={lang} title={d.cta} text={d.ctaText} />
