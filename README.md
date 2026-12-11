@@ -6,7 +6,7 @@ Static executive website built with Astro, TypeScript and content collections.
 
 Until a custom domain is configured, the site is built for:
 
-`https://eugeneverov.github.io/yevgeniyneverov.com/`
+`https://eugeneneverov.github.io/yevgeniyneverov.com/`
 
 When a custom domain is ready, set the repository variable `SITE_URL` to the full origin, for example `https://yevgeniyneverov.com`, and add `public/CNAME` with the domain name.
 

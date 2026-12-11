@@ -3,7 +3,7 @@ main = "src/index.ts"
 compatibility_date = "2026-07-20"
 
 [vars]
-ALLOWED_ORIGIN = "https://eugeneverov.github.io"
+ALLOWED_ORIGIN = "https://eugeneneverov.github.io"
 
 # Store secrets with:
 # wrangler secret put NOTION_TOKEN
