@@ -1,14 +1,16 @@
 ---
 import { langPath, type Lang } from '../lib/paths';
 import { t } from '../i18n/ui';
-import { gaMeasurementId } from '../data/site';
+import { gaMeasurementId, gtmContainerId } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang).consent;
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || gaMeasurementId;
+const gtmId = import.meta.env.PUBLIC_GTM_ID || gtmContainerId;
+const enabled = Boolean(gtmId || gaId);
 ---
-{gaId && (
-  <div class="consent" id="consent" role="region" aria-label={t(lang).footer.cookies} hidden data-ga={gaId}>
+{enabled && (
+  <div class="consent" id="consent" role="region" aria-label={t(lang).footer.cookies} hidden data-ga={gtmId ? undefined : gaId} data-gtm={gtmId || undefined}>
     <p>{d.text} <a href={langPath(lang, '/privacy/')}>{d.more}</a></p>
     <div class="consent-actions">
       <button type="button" class="button solid" data-consent="granted">{d.accept}</button>
@@ -16,25 +18,31 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || gaMeasurementId;
     </div>
   </div>
 )}
-{gaId && (
+{enabled && (
   <script is:inline>
     (function () {
       var box = document.getElementById('consent');
       if (!box) return;
       var id = box.getAttribute('data-ga');
+      var gtm = box.getAttribute('data-gtm');
       var KEY = 'analytics-consent';
       function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
       function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
       function loadGa() {
         if (window.__gaLoaded) return; window.__gaLoaded = true;
-        var s = document.createElement('script'); s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-        document.head.appendChild(s);
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { dataLayer.push(arguments); };
         gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
-        gtag('js', new Date());
-        gtag('config', id);
+        var s = document.createElement('script'); s.async = true;
+        if (gtm) {
+          dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm;
+        } else {
+          gtag('js', new Date());
+          gtag('config', id);
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        }
+        document.head.appendChild(s);
       }
       var choice = read();
       if (choice === 'granted') loadGa();

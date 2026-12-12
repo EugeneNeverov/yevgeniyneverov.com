@@ -76,3 +76,9 @@ export const cfAnalyticsToken = '2a05a4ada3bb49a287e5630e838caa2c';
 
 /** Google Analytics 4 measurement ID (G-XXXXXXX). Loaded only after the visitor accepts cookies. Empty = off. */
 export const gaMeasurementId = 'G-Z1FNCM9LM6';
+
+/**
+ * Google Tag Manager container. When set, it is loaded instead of the direct GA4 tag
+ * (the container sends data to GA4 itself), and only after the visitor accepts cookies.
+ */
+export const gtmContainerId = 'GTM-MW4GBWL3';

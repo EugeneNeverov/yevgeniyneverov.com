@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { type Lang } from '../lib/paths';
 import { t } from '../i18n/ui';
-import { contact, gaMeasurementId } from '../data/site';
-const gaOn = Boolean(import.meta.env.PUBLIC_GA_MEASUREMENT_ID || gaMeasurementId);
+import { contact, gaMeasurementId, gtmContainerId } from '../data/site';
+const gaOn = Boolean(import.meta.env.PUBLIC_GA_MEASUREMENT_ID || gaMeasurementId || import.meta.env.PUBLIC_GTM_ID || gtmContainerId);
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang).privacy;

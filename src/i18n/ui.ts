@@ -195,7 +195,7 @@ const en = {
     bodyGa: [
       ['What this site collects', 'This site has no forms. If you write to me by email or a messenger, I use your message only to reply and follow up.'],
       ['Analytics without cookies', 'Cloudflare Web Analytics counts page views and referrers in aggregate. It sets no cookies and builds no personal profiles.'],
-      ['Google Analytics, only with your consent', 'If you click “Accept” in the cookie banner, Google Analytics 4 sets cookies to count visits, sessions and pages viewed. Data is processed by Google; I use it only in aggregate to improve the site, not for advertising. If you decline, Google Analytics is not loaded. You can change your choice at any time with “Cookie settings” at the bottom of every page.'],
+      ['Google Analytics, only with your consent', 'If you click “Accept” in the cookie banner, Google Tag Manager loads Google Analytics 4, which sets cookies to count visits, sessions and pages viewed. Data is processed by Google; I use it only in aggregate to improve the site, not for advertising. If you decline, neither Google Tag Manager nor Google Analytics is loaded. You can change your choice at any time with “Cookie settings” at the bottom of every page.'],
       ['Deleting your data', 'To ask me to delete our correspondence, email me at the address below.'],
     ],
   },
@@ -402,7 +402,7 @@ const ru: Dict = {
     bodyGa: [
       ['Что собирает сайт', 'На сайте нет форм. Если вы пишете мне на почту или в мессенджер, я использую ваше сообщение только для ответа и дальнейшей переписки.'],
       ['Аналитика без cookie', 'Cloudflare Web Analytics считает просмотры страниц и источники переходов в агрегированном виде, без cookie и персональных профилей.'],
-      ['Google Analytics — только с вашего согласия', 'Если вы нажмёте «Принять» в баннере о cookie, Google Analytics 4 установит cookie, чтобы считать визиты, сессии и просмотренные страницы. Данные обрабатывает Google; я использую их только в агрегированном виде для улучшения сайта, не для рекламы. Если вы откажетесь, Google Analytics не загружается. Изменить выбор можно в любой момент — ссылка «Настройки cookie» внизу каждой страницы.'],
+      ['Google Analytics — только с вашего согласия', 'Если вы нажмёте «Принять» в баннере о cookie, Google Tag Manager загрузит Google Analytics 4, который установит cookie, чтобы считать визиты, сессии и просмотренные страницы. Данные обрабатывает Google; я использую их только в агрегированном виде для улучшения сайта, не для рекламы. Если вы откажетесь, не загружаются ни Google Tag Manager, ни Google Analytics. Изменить выбор можно в любой момент — ссылка «Настройки cookie» внизу каждой страницы.'],
       ['Удаление данных', 'Чтобы попросить удалить нашу переписку, напишите мне на почту ниже.'],
     ],
   },
