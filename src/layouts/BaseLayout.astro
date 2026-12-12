@@ -6,6 +6,7 @@ import '@fontsource/golos-text/600.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Consent from '../components/Consent.astro';
 import { sitePath, pagePath, type Lang } from '../lib/paths';
 import { t } from '../i18n/ui';
 import { socials, contact, portrait, knowsAbout, pastOrganizations, cfAnalyticsToken } from '../data/site';
@@ -115,5 +116,6 @@ const graph = {
     <Header lang={lang} hideSwitch={noindex} />
     <main id="main"><slot /></main>
     <Footer lang={lang} />
+    <Consent lang={lang} />
   </body>
 </html>

@@ -255,3 +255,13 @@ ul.partners { padding: 0; margin: 20px 0 0; }
 .faq div { padding-block: 20px; border-bottom: 1px solid var(--rule); }
 .faq dt { font-weight: 600; margin-bottom: 6px; }
 .faq dd { margin: 0; color: var(--slate); max-width: 42em; }
+
+/* Cookie consent */
+.consent { position: fixed; z-index: 40; left: 16px; right: 16px; bottom: 16px; max-width: 560px; margin-left: auto; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--buy); padding: 20px; box-shadow: 0 12px 32px rgba(14, 27, 44, .14); font-size: var(--step--1); }
+.consent[hidden] { display: none; }
+.consent p { color: var(--slate); }
+.consent-actions { display: flex; gap: 10px; margin-top: 14px; }
+.consent .button { padding: 9px 16px; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--slate); cursor: pointer; }
+.linklike:hover { color: var(--ink); text-decoration: underline; }
+.linklike[hidden] { display: none; }

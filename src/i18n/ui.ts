@@ -22,6 +22,13 @@ const en = {
   footer: {
     line: 'Product leadership for games, platforms and digital commerce. Based in Cyprus, working remotely.',
     privacy: 'Privacy',
+    cookies: 'Cookie settings',
+  },
+  consent: {
+    text: 'With your permission, this site uses Google Analytics cookies to count visits and see which pages are useful. Nothing is used for advertising.',
+    accept: 'Accept',
+    decline: 'Decline',
+    more: 'Privacy',
   },
   home: {
     title: 'Yevgeniy Neverov — Product Leader, CPO & Fractional CPO',
@@ -185,6 +192,12 @@ const en = {
       ['Analytics', 'If analytics is enabled, it is cookieless and aggregated: page views and referrers, without personal profiles, advertising pixels or session recording.'],
       ['Deleting your data', 'To ask me to delete our correspondence, email me at the address below.'],
     ],
+    bodyGa: [
+      ['What this site collects', 'This site has no forms. If you write to me by email or a messenger, I use your message only to reply and follow up.'],
+      ['Analytics without cookies', 'Cloudflare Web Analytics counts page views and referrers in aggregate. It sets no cookies and builds no personal profiles.'],
+      ['Google Analytics, only with your consent', 'If you click “Accept” in the cookie banner, Google Analytics 4 sets cookies to count visits, sessions and pages viewed. Data is processed by Google; I use it only in aggregate to improve the site, not for advertising. If you decline, Google Analytics is not loaded. You can change your choice at any time with “Cookie settings” at the bottom of every page.'],
+      ['Deleting your data', 'To ask me to delete our correspondence, email me at the address below.'],
+    ],
   },
   notFound: {
     title: 'Page not found — Yevgeniy Neverov',
@@ -216,6 +229,13 @@ const ru: Dict = {
   footer: {
     line: 'Продуктовое лидерство для игр, платформ и цифровой коммерции. Живу на Кипре, работаю удалённо.',
     privacy: 'Конфиденциальность',
+    cookies: 'Настройки cookie',
+  },
+  consent: {
+    text: 'С вашего согласия сайт использует cookie Google Analytics, чтобы считать визиты и понимать, какие страницы полезны. Для рекламы ничего не используется.',
+    accept: 'Принять',
+    decline: 'Отклонить',
+    more: 'Подробнее',
   },
   home: {
     title: 'Евгений Неверов — продуктовый лидер, CPO и fractional CPO',
@@ -377,6 +397,12 @@ const ru: Dict = {
     body: [
       ['Что собирает сайт', 'На сайте нет форм и cookie. Если вы пишете мне на почту или в мессенджер, я использую ваше сообщение только для ответа и дальнейшей переписки.'],
       ['Аналитика', 'Если аналитика включена, она работает без cookie и в агрегированном виде: просмотры страниц и источники переходов, без персональных профилей, рекламных пикселей и записи сессий.'],
+      ['Удаление данных', 'Чтобы попросить удалить нашу переписку, напишите мне на почту ниже.'],
+    ],
+    bodyGa: [
+      ['Что собирает сайт', 'На сайте нет форм. Если вы пишете мне на почту или в мессенджер, я использую ваше сообщение только для ответа и дальнейшей переписки.'],
+      ['Аналитика без cookie', 'Cloudflare Web Analytics считает просмотры страниц и источники переходов в агрегированном виде, без cookie и персональных профилей.'],
+      ['Google Analytics — только с вашего согласия', 'Если вы нажмёте «Принять» в баннере о cookie, Google Analytics 4 установит cookie, чтобы считать визиты, сессии и просмотренные страницы. Данные обрабатывает Google; я использую их только в агрегированном виде для улучшения сайта, не для рекламы. Если вы откажетесь, Google Analytics не загружается. Изменить выбор можно в любой момент — ссылка «Настройки cookie» внизу каждой страницы.'],
       ['Удаление данных', 'Чтобы попросить удалить нашу переписку, напишите мне на почту ниже.'],
     ],
   },

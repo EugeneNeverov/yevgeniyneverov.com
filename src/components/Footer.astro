@@ -16,6 +16,7 @@ const d = t(lang);
       <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
       {socials.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.label}</a></li>)}
       <li><a href={langPath(lang, '/privacy/')}>{d.footer.privacy}</a></li>
+      <li><button type="button" class="linklike" data-open-consent hidden>{d.footer.cookies}</button></li>
     </ul>
   </div>
 </footer>

@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { type Lang } from '../lib/paths';
 import { t } from '../i18n/ui';
-import { contact } from '../data/site';
+import { contact, gaMeasurementId } from '../data/site';
+const gaOn = Boolean(import.meta.env.PUBLIC_GA_MEASUREMENT_ID || gaMeasurementId);
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang).privacy;
@@ -11,7 +12,7 @@ const d = t(lang).privacy;
   <section class="page-hero"><div class="container"><h1>{d.h1}</h1></div></section>
   <section class="section" style="padding-top:0">
     <article class="container prose">
-      {d.body.map(([h, p]) => <><h2>{h}</h2><p>{p}</p></>)}
+      {(gaOn ? d.bodyGa : d.body).map(([h, p]) => <><h2>{h}</h2><p>{p}</p></>)}
       <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
     </article>
   </section>
