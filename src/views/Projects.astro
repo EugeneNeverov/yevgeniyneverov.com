@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { langPath, type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+import { projects } from '../data/projects';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).projects;
+const homeUrl = new URL(langPath('en', '/'), Astro.site).toString();
+const pageUrl = new URL(langPath(lang, '/projects/'), Astro.site).toString();
+const schema = [
+  {
+    '@type': 'ItemList',
+    itemListElement: projects.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'CreativeWork',
+        '@id': `${pageUrl}#${p.id}`,
+        name: p.name[lang],
+        description: p.tagline[lang],
+        creator: { '@id': `${homeUrl}#person` },
+        ...(p.links[0] ? { url: p.links[0].url, sameAs: p.links.map((l) => l.url) } : {}),
+      },
+    })),
+  },
+];
+---
+<BaseLayout lang={lang} title={d.title} description={d.description} pageType="CollectionPage" schema={schema}>
+  <section class="page-hero"><div class="container"><h1>{d.h1}</h1><p class="lead">{d.lead}</p></div></section>
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <ul class="project-list">
+        {projects.map((p) => (
+          <li class="project" id={p.id}>
+            <div class="project-head">
+              <h2>{p.name[lang]}</h2>
+              <p class="muted small">{p.kind[lang]}</p>
+            </div>
+            <div class="project-body">
+              <p class="project-tagline">{p.tagline[lang]}</p>
+              <p class="muted">{p.text[lang]}</p>
+              <dl class="project-meta">
+                <div><dt>{d.status}</dt><dd>{p.status[lang]}</dd></div>
+                <div><dt>{d.stack}</dt><dd>{p.stack.join(', ')}</dd></div>
+              </dl>
+              {p.links.length > 0 && (
+                <p class="project-links">
+                  {p.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label[lang]}</a>)}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <ContactBand lang={lang} />
+</BaseLayout>

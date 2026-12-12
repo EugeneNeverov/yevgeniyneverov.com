@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { contact, socials, testimonials } from '../data/site';
 import { t } from '../i18n/ui';
+import { projects } from '../data/projects';
 
 export const prerender = true;
 
@@ -36,6 +37,10 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     ...en.advisory.expertise.map((e) => `- ${e}`),
     '',
+    '## Own projects',
+    '',
+    ...projects.map((p) => `- ${p.name.en}${p.name.ru !== p.name.en ? ` (${p.name.ru})` : ''}: ${p.tagline.en} Status: ${p.status.en}.${p.links.length ? ' ' + p.links.map((l) => l.url).join(' ') : ''}`),
+    '',
     '## Recommendations (LinkedIn)',
     '',
     ...testimonials.map((q) => `- ${q.name}, ${q.role}: "${q.quote}"`),
@@ -44,6 +49,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     `- [Home](${url('/')}): positioning and the two ways to work together`,
     `- [Fractional CPO](${url('/advisory/')}): formats, fit, how an engagement starts, FAQ`,
+    `- [Projects](${url('/projects/')}): products I build myself`,
     `- [Approach](${url('/approach/')}): leadership principles`,
     `- [About](${url('/about/')}): biography and career`,
     `- [Contact](${url('/contact/')}): email and social links`,

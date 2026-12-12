@@ -5,6 +5,7 @@ import ContactBand from '../components/ContactBand.astro';
 import { getCollection } from 'astro:content';
 import { langPath, sitePath, type Lang } from '../lib/paths';
 import { t } from '../i18n/ui';
+import { projects } from '../data/projects';
 import { partners, avatar, testimonials, linkedinRecommendations } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -75,6 +76,29 @@ const principles = d.approach.principles.slice(0, 4);
               <p class="company">{w.data.company}<span>{w.data.role}</span></p>
               <div><h3>{w.data.title}</h3><p class="summary">{w.data.summary}</p></div>
               <p class="period">{w.data.period}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="projects-title">{h.projectsTitle}</h2>
+          <p class="muted measure" style="margin-top:14px">{h.projectsLead}</p>
+        </div>
+        <a href={langPath(lang, '/projects/')}>{h.projectsAll}</a>
+      </div>
+      <ul class="project-cards">
+        {projects.filter((p) => p.featured).map((p) => (
+          <li>
+            <a href={langPath(lang, `/projects/#${p.id}`)}>
+              <p class="muted small">{p.kind[lang]}</p>
+              <h3>{p.name[lang]}</h3>
+              <p>{p.tagline[lang]}</p>
             </a>
           </li>
         ))}

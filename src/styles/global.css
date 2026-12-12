@@ -265,3 +265,24 @@ ul.partners { padding: 0; margin: 20px 0 0; }
 .linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--slate); cursor: pointer; }
 .linklike:hover { color: var(--ink); text-decoration: underline; }
 .linklike[hidden] { display: none; }
+
+/* Projects */
+.project-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.project { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 4vw, 56px); padding-block: 40px; border-bottom: 1px solid var(--rule); scroll-margin-top: 88px; }
+.project h2 { font-size: var(--step-2); }
+.project-head .small { margin-top: 8px; }
+.project-tagline { font-size: var(--step-1); line-height: 1.45; margin-bottom: 14px; max-width: 36em; }
+.project-body .muted { max-width: 42em; }
+.project-meta { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 20px 0 0; }
+.project-meta dt { color: var(--slate); font-size: var(--step--1); }
+.project-meta dd { margin: 0; font-weight: 500; }
+.project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.project-links a { border: 1px solid var(--ink); border-radius: 4px; padding: 7px 14px; text-decoration: none; font-weight: 600; font-size: var(--step--1); }
+.project-links a:hover { background: var(--ink); color: var(--paper); }
+.project-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); background: var(--surface); }
+.project-cards li { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.project-cards a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: clamp(22px, 3vw, 32px); text-decoration: none; }
+.project-cards a p:last-child { color: var(--slate); }
+.project-cards a:hover h3 { text-decoration: underline; text-decoration-color: var(--build); text-underline-offset: .18em; }
+@media (max-width: 960px) { .project-cards { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .project { grid-template-columns: 1fr; gap: 12px; } }
