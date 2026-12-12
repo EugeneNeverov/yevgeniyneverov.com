@@ -75,4 +75,4 @@ export const pastOrganizations = ['Xsolla', 'RedPad Games', 'DAR'];
 export const cfAnalyticsToken = '2a05a4ada3bb49a287e5630e838caa2c';
 
 /** Google Analytics 4 measurement ID (G-XXXXXXX). Loaded only after the visitor accepts cookies. Empty = off. */
-export const gaMeasurementId = '';
+export const gaMeasurementId = 'G-Z1FNCM9LM6';
