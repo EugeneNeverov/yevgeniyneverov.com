@@ -11,6 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const url = (p: string) => new URL(`${base}${p}`, site).toString();
   const en = t('en');
+  const articles = (await getCollection('articles', ({ data }) => data.lang === 'en' && !data.draft));
   const work = (await getCollection('work', ({ data }) => data.lang === 'en' && !data.draft)).sort((a, b) => a.data.order - b.data.order);
 
   const lines = [
@@ -50,6 +51,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Home](${url('/')}): positioning and the two ways to work together`,
     `- [Fractional CPO](${url('/advisory/')}): formats, fit, how an engagement starts, FAQ`,
     `- [Projects](${url('/projects/')}): products I build myself`,
+    `- [Articles](${url('/articles/')}): notes on product leadership and AI tooling`,
     `- [Approach](${url('/approach/')}): leadership principles`,
     `- [About](${url('/about/')}): biography and career`,
     `- [Contact](${url('/contact/')}): email and social links`,
@@ -58,6 +60,10 @@ export const GET: APIRoute = async ({ site }) => {
     '## Case studies',
     '',
     ...work.map((w) => `- [${w.data.title}](${url(`/work/${w.data.page}/`)}): ${w.data.company}, ${w.data.role}, ${w.data.period}. ${w.data.summary}`),
+    '',
+    '## Articles',
+    '',
+    ...articles.map((a) => `- [${a.data.title}](${url(`/articles/${a.data.page}/`)}): ${a.data.description}`),
     '',
     '## Contact',
     '',

@@ -34,4 +34,20 @@ const knowledge = defineCollection({
   }),
 });
 
-export const collections = { work, knowledge };
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/articles' }),
+  schema: z.object({
+    lang: z.enum(['en', 'ru']),
+    page: z.string(),
+    metaTitle: z.string().optional(),
+    metaDescription: z.string().optional(),
+    title: z.string(),
+    description: z.string(),
+    project: z.string().optional(),
+    publishedAt: z.coerce.date(),
+    readingMinutes: z.number().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { work, knowledge, articles };

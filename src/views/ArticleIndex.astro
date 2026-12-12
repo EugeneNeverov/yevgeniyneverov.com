@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { getCollection } from 'astro:content';
+import { langPath, type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).articles;
+const items = (await getCollection('articles', ({ data }) => data.lang === lang && !data.draft)).sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime() || a.data.title.localeCompare(b.data.title));
+const fmt = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const schema = [{ '@type': 'ItemList', itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.data.title, url: new URL(langPath(lang, `/articles/${a.data.page}/`), Astro.site).toString() })) }];
+---
+<BaseLayout lang={lang} title={d.title} description={d.description} pageType="CollectionPage" schema={schema}>
+  <section class="page-hero"><div class="container"><h1>{d.h1}</h1><p class="lead">{d.lead}</p></div></section>
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <ul class="article-list">
+        {items.map((a) => (
+          <li>
+            <a href={langPath(lang, `/articles/${a.data.page}/`)}>
+              <p class="article-meta"><time datetime={a.data.publishedAt.toISOString().slice(0, 10)}>{fmt.format(a.data.publishedAt)}</time>{a.data.readingMinutes && <><br />{a.data.readingMinutes} {d.minutes}</>}</p>
+              <div><h2>{a.data.title}</h2><p>{a.data.description}</p></div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <ContactBand lang={lang} />
+</BaseLayout>

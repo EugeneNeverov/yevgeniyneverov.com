@@ -12,6 +12,7 @@ const en = {
   nav: {
     work: 'Work',
     projects: 'Projects',
+    articles: 'Articles',
     advisory: 'Fractional CPO',
     approach: 'Approach',
     about: 'About',
@@ -92,6 +93,17 @@ const en = {
     status: 'Status',
     stack: 'Built with',
     noLink: 'Link on request',
+    readArticle: 'Read the article',
+  },
+  articles: {
+    title: 'Articles — Yevgeniy Neverov',
+    description: 'Articles by Yevgeniy Neverov on product leadership and AI tooling: the Dual Lens framework, a Claude Code agent factory and n8n automations.',
+    h1: 'Articles',
+    lead: 'Notes on product leadership and the tools I build: how they work, what went wrong and what I took from them.',
+    back: 'All articles',
+    minutes: 'min read',
+    project: 'Project',
+    allProjects: 'All projects',
   },
   advisory: {
     title: 'Fractional CPO and product advisory — Yevgeniy Neverov',
@@ -232,6 +244,7 @@ const ru: Dict = {
   nav: {
     work: 'Кейсы',
     projects: 'Проекты',
+    articles: 'Статьи',
     advisory: 'Fractional CPO',
     approach: 'Подход',
     about: 'Обо мне',
@@ -312,6 +325,17 @@ const ru: Dict = {
     status: 'Статус',
     stack: 'Технологии',
     noLink: 'Ссылка по запросу',
+    readArticle: 'Читать статью',
+  },
+  articles: {
+    title: 'Статьи — Евгений Неверов',
+    description: 'Статьи Евгения Неверова о продуктовом лидерстве и AI-инструментах: фреймворк «Двойная оптика», фабрика агентов для Claude Code и автоматизации на n8n.',
+    h1: 'Статьи',
+    lead: 'Заметки о продуктовом лидерстве и инструментах, которые я делаю: как они устроены, что пошло не так и какие выводы я сделал.',
+    back: 'Все статьи',
+    minutes: 'мин чтения',
+    project: 'Проект',
+    allProjects: 'Все проекты',
   },
   advisory: {
     title: 'Fractional CPO и продуктовый консалтинг — Евгений Неверов',

@@ -45,8 +45,9 @@ const schema = [
                 <div><dt>{d.status}</dt><dd>{p.status[lang]}</dd></div>
                 <div><dt>{d.stack}</dt><dd>{p.stack.join(', ')}</dd></div>
               </dl>
-              {p.links.length > 0 && (
+              {(p.links.length > 0 || p.article) && (
                 <p class="project-links">
+                  {p.article && <a class="primary" href={langPath(lang, `/articles/${p.article}/`)}>{d.readArticle}</a>}
                   {p.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label[lang]}</a>)}
                 </p>
               )}

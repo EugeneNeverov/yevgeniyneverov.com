@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { langPath, type Lang } from '../lib/paths';
+import { t } from '../i18n/ui';
+import { projects } from '../data/projects';
+interface Props { lang: Lang; item: CollectionEntry<'articles'> }
+const { lang, item } = Astro.props;
+const d = t(lang).articles;
+const { Content } = await render(item);
+const a = item.data;
+const project = projects.find((p) => p.id === a.project);
+const fmt = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const url = new URL(langPath(lang, `/articles/${a.page}/`), Astro.site).toString();
+const homeUrl = new URL(langPath('en', '/'), Astro.site).toString();
+const date = a.publishedAt.toISOString().slice(0, 10);
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: a.title,
+    description: a.description,
+    inLanguage: lang,
+    datePublished: date,
+    dateModified: date,
+    author: { '@id': `${homeUrl}#person` },
+    publisher: { '@id': `${homeUrl}#person` },
+    mainEntityOfPage: url,
+    ...(project ? { about: { '@type': 'CreativeWork', name: project.name[lang] } } : {}),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t(lang).meta.siteName, item: new URL(langPath(lang, '/'), Astro.site).toString() },
+      { '@type': 'ListItem', position: 2, name: d.h1, item: new URL(langPath(lang, '/articles/'), Astro.site).toString() },
+      { '@type': 'ListItem', position: 3, name: a.title, item: url },
+    ],
+  },
+];
+---
+<BaseLayout lang={lang} title={`${a.metaTitle ?? a.title} | ${t(lang).meta.siteName}`} description={a.metaDescription ?? a.description} ogType="article" schema={schema}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="small" style="margin-bottom:24px"><a href={langPath(lang, '/articles/')}>{d.back}</a></p>
+      <h1 style="max-width:24ch">{a.title}</h1>
+      <p class="lead">{a.description}</p>
+      <p class="article-meta" style="margin-top:24px">
+        <time datetime={date}>{fmt.format(a.publishedAt)}</time>{a.readingMinutes && <> · {a.readingMinutes} {d.minutes}</>}
+        {project && <> · {d.project}: <a href={langPath(lang, `/projects/#${project.id}`)}>{project.name[lang]}</a></>}
+      </p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0"><article class="container prose"><Content /></article></section>
+  <ContactBand lang={lang} />
+</BaseLayout>

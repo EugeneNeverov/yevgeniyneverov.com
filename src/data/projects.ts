@@ -13,6 +13,8 @@ export interface Project {
   status: L;
   stack: string[];
   links: { label: L; url: string }[];
+  /** `page` of an article in src/content/articles about this project. */
+  article?: string;
   featured?: boolean;
 }
 
@@ -70,6 +72,7 @@ export const projects: Project[] = [
     status: { en: 'Ready', ru: 'Готов' },
     stack: ['Playbook', 'Interactive scorecard'],
     links: [],
+    article: 'dual-lens-framework',
     featured: true,
   },
   {
@@ -96,13 +99,14 @@ export const projects: Project[] = [
       ru: 'Набор из 20 плагинов для Claude Code, устанавливается из одного маркетплейса.',
     },
     text: {
-      en: 'Twenty Claude Code plugins packaged as one marketplace and installed in one step.',
-      ru: 'Двадцать плагинов для Claude Code, собранных в один маркетплейс и устанавливаемых за один шаг.',
+      en: 'Twenty Claude Code plugins with 46 agents and 14 orchestration commands, packaged as one marketplace. Built on the structure of the open-source wshobson/agents repository, with my own plugin for product management.',
+      ru: 'Двадцать плагинов для Claude Code с 46 агентами и 14 командами-оркестраторами в одном маркетплейсе. Собран на основе структуры открытого репозитория wshobson/agents, с моим собственным плагином для продакт-менеджмента.',
     },
     kind: { en: 'Developer tooling', ru: 'Инструменты для разработки' },
     status: { en: 'Built', ru: 'Готов' },
     stack: ['Claude Code', 'Plugins'],
     links: [],
+    article: 'claude-code-agent-factory',
   },
   {
     id: 'n8n-automations',
@@ -112,12 +116,13 @@ export const projects: Project[] = [
       ru: 'Три рабочих сценария: ежедневный AI-бриф, сбор исследований и анализ документов.',
     },
     text: {
-      en: 'A Daily AI Brief, a research intake built on Perplexity and a document-analysis pipeline. They connect Notion, Telegram and Google Drive with a local language model running on Ollama.',
-      ru: 'Ежедневный AI-бриф, сбор исследований через Perplexity и конвейер анализа документов. Связывают Notion, Telegram и Google Drive с локальной языковой моделью на Ollama.',
+      en: 'A Daily AI Brief, a research intake built on Perplexity and a document-analysis pipeline. They connect Notion, Telegram and Google Drive with a local language model on Ollama; confidential documents are routed to the local model so they stay on my own machine.',
+      ru: 'Ежедневный AI-бриф, сбор исследований через Perplexity и конвейер анализа документов. Связывают Notion, Telegram и Google Drive с локальной языковой моделью на Ollama; конфиденциальные документы направляются в локальную модель и не покидают мой компьютер.',
     },
     kind: { en: 'Workflow automation', ru: 'Автоматизация процессов' },
     status: { en: 'Production-ready', ru: 'Готовы к работе' },
     stack: ['n8n', 'Ollama', 'Notion', 'Telegram', 'Google Drive'],
     links: [],
+    article: 'n8n-ai-automations',
   },
 ];
