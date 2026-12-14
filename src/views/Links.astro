@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { langPath, sitePath, type Lang } from '../lib/paths';
+import { avatar } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const copy = {
+  en: {
+    title: 'Yevgeniy Neverov: links',
+    description: 'Quiet District, ProductOps MCP and where to reach Yevgeniy Neverov.',
+    name: 'Yevgeniy Neverov',
+    bio: 'I build Quiet District, a place to remember people and pets, and open-source AI tools for product managers.',
+    links: [
+      ['Quiet District: place a memorial and light a candle', 'https://tihiy-okrug.tihiy-okrug.workers.dev/'],
+      ['ProductOps MCP: prioritization and Jira for Claude', 'https://github.com/EugeneNeverov/productops-mcp'],
+      ['Article: real prioritization math for Claude', 'https://dev.to/yevgeniy_neverov/i-gave-claude-real-prioritization-math-an-open-source-mcp-server-for-rice-wsjf-and-jira-sprint-7kb'],
+      ['Message me on Telegram', 'https://t.me/eugene_neverov'],
+      ['LinkedIn', 'https://www.linkedin.com/in/yevgeniyvneverov/'],
+      ['Instagram', 'https://www.instagram.com/eugene_neverov/'],
+    ],
+    site: 'About me and my projects',
+  },
+  ru: {
+    title: 'Евгений Неверов: ссылки',
+    description: '«Тихий округ», ProductOps MCP и где найти Евгения Неверова.',
+    name: 'Евгений Неверов',
+    bio: 'Делаю «Тихий округ», место памяти о близких и питомцах, и открытые AI-инструменты для продакт-менеджеров.',
+    links: [
+      ['«Тихий округ»: поставить могилку и зажечь свечу', 'https://tihiy-okrug.tihiy-okrug.workers.dev/'],
+      ['ProductOps MCP: приоритизация и Jira для Claude', 'https://github.com/EugeneNeverov/productops-mcp'],
+      ['Статья о ProductOps MCP (англ.)', 'https://dev.to/yevgeniy_neverov/i-gave-claude-real-prioritization-math-an-open-source-mcp-server-for-rice-wsjf-and-jira-sprint-7kb'],
+      ['Написать мне в Telegram', 'https://t.me/eugene_neverov'],
+      ['LinkedIn', 'https://www.linkedin.com/in/yevgeniyvneverov/'],
+      ['Instagram', 'https://www.instagram.com/eugene_neverov/'],
+    ],
+    site: 'Обо мне и моих проектах',
+  },
+}[lang];
+---
+<BaseLayout lang={lang} title={copy.title} description={copy.description} pageType="ProfilePage" ogType="profile">
+  <section class="section links-page">
+    <div class="container links-wrap">
+      {avatar && <img class="links-avatar" src={sitePath(avatar)} alt="" width="96" height="96" />}
+      <h1 class="links-name">{copy.name}</h1>
+      <p class="links-bio">{copy.bio}</p>
+      <ul class="links-list">
+        {copy.links.map(([label, url]) => (
+          <li><a class="links-btn" href={url} target="_blank" rel="me noopener">{label}</a></li>
+        ))}
+        <li><a class="links-btn links-btn-site" href={langPath(lang, '/')}>{copy.site}</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .links-wrap { max-width: 520px; text-align: center; }
+  .links-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; display: block; }
+  .links-name { font-family: var(--font-display); font-size: var(--step-2); margin: 0 0 8px; }
+  .links-bio { color: var(--slate); margin: 0 0 28px; }
+  .links-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .links-btn { display: block; padding: 14px 18px; background: var(--surface); border: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-weight: 500; }
+  .links-btn:hover, .links-btn:focus-visible { border-color: var(--build); }
+  .links-btn-site { border-top: 3px solid var(--buy); }
+</style>
