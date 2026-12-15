@@ -4,11 +4,11 @@ Static executive website built with Astro, TypeScript and content collections.
 
 ## Current deployment target
 
-Until a custom domain is configured, the site is built for:
+The site is served from the custom domain at the host root:
 
-`https://eugeneneverov.github.io/yevgeniyneverov.com/`
+`https://yevgeniyneverov.com/`
 
-When a custom domain is ready, set the repository variable `SITE_URL` to the full origin, for example `https://yevgeniyneverov.com`, and add `public/CNAME` with the domain name.
+The domain is set in **Settings → Pages → Custom domain** and mirrored in `public/CNAME`. The repository variable `SITE_URL` can override the origin if the domain ever changes.
 
 ## Local development
 

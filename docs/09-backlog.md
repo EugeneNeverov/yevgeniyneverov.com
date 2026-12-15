@@ -1,8 +1,5 @@
 # Backlog
 
-- Confirm domain availability and DNS
-- Configure GitHub Pages custom domain
-
 - Contact form replaced by email and social links
 - Add approved photography
 - Obtain full testimonial sources and permission

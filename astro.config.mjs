@@ -2,9 +2,10 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-const customSite = process.env.SITE_URL?.trim() || undefined;
-const site = customSite ?? 'https://eugeneneverov.github.io';
-const base = customSite ? undefined : '/yevgeniyneverov.com';
+// The site is served from the custom domain at the host root.
+// SITE_URL (repository variable) can still override the origin.
+const site = process.env.SITE_URL?.trim() || 'https://yevgeniyneverov.com';
+const base = undefined;
 
 export default defineConfig({
   site,

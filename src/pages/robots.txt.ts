@@ -2,8 +2,7 @@ import type { APIRoute } from 'astro';
 
 export const prerender = true;
 
-// Note: crawlers only read robots.txt at the host root. While the site lives under a
-// GitHub Pages sub-path, this file is informative; it becomes effective on a custom domain.
+// Crawlers only read robots.txt at the host root, which is the custom domain.
 const aiBots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'YandexAdditional'];
 
 export const GET: APIRoute = ({ site }) => {
