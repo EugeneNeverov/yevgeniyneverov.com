@@ -41,6 +41,40 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 'lite-telemetry',
+    name: { en: 'lite-telemetry', ru: 'lite-telemetry' },
+    tagline: {
+      en: 'Open-source Live-Ops analytics for games: D1/D3/D7 retention, funnels and economy health, with no analytics stack to set up.',
+      ru: 'Открытая Live-Ops-аналитика для игр: ретеншен D1/D3/D7, воронки и экономика — без настройки аналитического стека.',
+    },
+    text: {
+      en: 'A zero-dependency Python tool that turns raw game events into retention, funnel and economy reports. It includes a built-in HTTP ingestion server, a batch adapter for web and mobile clients, starter clients for Unity and Unreal, and an event contract that also covers Godot. Made for prototypes, game jams, playtests and soft launches.',
+      ru: 'Инструмент на Python без зависимостей: превращает сырые игровые события в отчёты по ретеншену, воронкам и экономике. Есть встроенный HTTP-сервер для приёма событий, адаптер пачек из веба и мобильных, стартовые клиенты для Unity и Unreal и контракт событий, который описывает и Godot. Для прототипов, геймджемов, плейтестов и софт-лончей.',
+    },
+    kind: { en: 'Open-source game dev tool', ru: 'Open-source инструмент для геймдева' },
+    status: { en: 'Released, v0.2', ru: 'Выпущен, v0.2' },
+    stack: ['Python', 'Unity', 'Unreal Engine', 'Godot', 'MIT'],
+    links: [{ label: { en: 'GitHub', ru: 'GitHub' }, url: 'https://github.com/EugeneNeverov/lite-telemetry' }],
+    article: 'lite-telemetry-game-analytics',
+  },
+  {
+    id: 'encounter-combiner',
+    name: { en: 'encounter-combiner', ru: 'encounter-combiner' },
+    tagline: {
+      en: 'A procedural generator that combines game mechanics into encounters within a complexity budget, avoiding conflicts and rewarding synergies.',
+      ru: 'Процедурный генератор, который сочетает игровые механики в энкаунтеры в рамках бюджета сложности, отсекая конфликты и поощряя синергии.',
+    },
+    text: {
+      en: 'Designers describe mechanics once, with a category, complexity cost, tags, conflicts and synergies. The tool proposes reproducible combinations by seed, has presets for short web and mobile sessions, and exports payloads for Unity, Unreal and Godot. Comes with classic, roguelike and hypercasual packs.',
+      ru: 'Дизайнер один раз описывает механики: категорию, стоимость по сложности, теги, конфликты и синергии. Инструмент предлагает воспроизводимые по сиду сочетания, умеет пресеты для коротких веб- и мобильных сессий и выгружает данные для Unity, Unreal и Godot. В комплекте наборы: классика, рогалик и гиперказуал.',
+    },
+    kind: { en: 'Open-source game design tool', ru: 'Open-source инструмент геймдизайнера' },
+    status: { en: 'Released, v0.2', ru: 'Выпущен, v0.2' },
+    stack: ['Python', 'Unity', 'Unreal Engine', 'Godot', 'MIT'],
+    links: [{ label: { en: 'GitHub', ru: 'GitHub' }, url: 'https://github.com/EugeneNeverov/encounter-combiner' }],
+    article: 'encounter-combiner-procedural-generator',
+  },
+  {
     id: 'quiet-district',
     name: { en: 'Quiet District', ru: 'Тихий округ' },
     tagline: {

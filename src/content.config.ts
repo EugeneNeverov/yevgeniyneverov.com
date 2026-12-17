@@ -46,6 +46,17 @@ const articles = defineCollection({
     project: z.string().optional(),
     publishedAt: z.coerce.date(),
     readingMinutes: z.number().optional(),
+    keywords: z.array(z.string()).default([]),
+    software: z
+      .object({
+        name: z.string(),
+        repo: z.string(),
+        language: z.string(),
+        license: z.string(),
+        version: z.string().optional(),
+      })
+      .optional(),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),
 });

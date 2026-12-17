@@ -27,8 +27,26 @@ const schema = [
     author: { '@id': `${homeUrl}#person` },
     publisher: { '@id': `${homeUrl}#person` },
     mainEntityOfPage: url,
-    ...(project ? { about: { '@type': 'CreativeWork', name: project.name[lang] } } : {}),
+    ...(a.keywords.length ? { keywords: a.keywords.join(', ') } : {}),
+    ...(a.software
+      ? { about: { '@id': `${url}#software` } }
+      : project ? { about: { '@type': 'CreativeWork', name: project.name[lang] } } : {}),
   },
+  ...(a.software
+    ? [{
+        '@type': 'SoftwareSourceCode',
+        '@id': `${url}#software`,
+        name: a.software.name,
+        codeRepository: a.software.repo,
+        programmingLanguage: a.software.language,
+        license: a.software.license,
+        ...(a.software.version ? { version: a.software.version } : {}),
+        author: { '@id': `${homeUrl}#person` },
+      }]
+    : []),
+  ...(a.faq.length
+    ? [{ '@type': 'FAQPage', mainEntity: a.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]
+    : []),
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -39,7 +57,7 @@ const schema = [
   },
 ];
 ---
-<BaseLayout lang={lang} title={`${a.metaTitle ?? a.title} | ${t(lang).meta.siteName}`} description={a.metaDescription ?? a.description} ogType="article" schema={schema}>
+<BaseLayout lang={lang} title={a.metaTitle && a.metaTitle.length > 45 ? a.metaTitle : `${a.metaTitle ?? a.title} | ${t(lang).meta.siteName}`} description={a.metaDescription ?? a.description} ogType="article" schema={schema}>
   <section class="page-hero">
     <div class="container">
       <p class="small" style="margin-bottom:24px"><a href={langPath(lang, '/articles/')}>{d.back}</a></p>
@@ -52,5 +70,13 @@ const schema = [
     </div>
   </section>
   <section class="section" style="padding-top:0"><article class="container prose"><Content /></article></section>
+  {a.faq.length > 0 && (
+    <section class="section" aria-labelledby="faq">
+      <div class="container two-col">
+        <h2 id="faq">{lang === 'ru' ? 'Частые вопросы' : 'FAQ'}</h2>
+        <dl class="faq">{a.faq.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl>
+      </div>
+    </section>
+  )}
   <ContactBand lang={lang} />
 </BaseLayout>

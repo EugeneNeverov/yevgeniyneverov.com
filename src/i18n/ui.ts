@@ -87,9 +87,9 @@ const en = {
   },
   projects: {
     title: 'Projects — Yevgeniy Neverov',
-    description: 'Products Yevgeniy Neverov builds himself: ProductOps MCP for product managers, the Quiet District memorial world, the Dual Lens framework and AI tooling.',
+    description: 'Products Yevgeniy Neverov builds himself: ProductOps MCP, open-source game dev tools lite-telemetry and encounter-combiner, Quiet District and the Dual Lens framework.',
     h1: 'Things I build myself.',
-    lead: 'Alongside leading product teams, I build my own products: open-source tools for product managers, a consumer web product, a leadership framework and AI automations. It keeps my judgement grounded in what it takes to ship.',
+    lead: 'Alongside leading product teams, I build my own products: open-source tools for product managers and game developers, a consumer web product, a leadership framework and AI automations. It keeps my judgement grounded in what it takes to ship.',
     status: 'Status',
     stack: 'Built with',
     noLink: 'Link on request',
@@ -319,9 +319,9 @@ const ru: Dict = {
   },
   projects: {
     title: 'Проекты — Евгений Неверов',
-    description: 'Продукты, которые Евгений Неверов делает сам: ProductOps MCP для продакт-менеджеров, мемориальный мир «Тихий округ», фреймворк «Двойная оптика» и AI-инструменты.',
+    description: 'Продукты, которые Евгений Неверов делает сам: ProductOps MCP, open-source инструменты для геймдева lite-telemetry и encounter-combiner, «Тихий округ» и «Двойная оптика».',
     h1: 'Что я строю сам.',
-    lead: 'Помимо руководства продуктовыми командами, я делаю собственные продукты: открытые инструменты для продакт-менеджеров, потребительский веб-продукт, фреймворк для лидеров и AI-автоматизации. Это держит мои решения в связке с тем, чего на самом деле стоит выпустить продукт.',
+    lead: 'Помимо руководства продуктовыми командами, я делаю собственные продукты: открытые инструменты для продакт-менеджеров и разработчиков игр, потребительский веб-продукт, фреймворк для лидеров и AI-автоматизации. Это держит мои решения в связке с тем, чего на самом деле стоит выпустить продукт.',
     status: 'Статус',
     stack: 'Технологии',
     noLink: 'Ссылка по запросу',
