@@ -2,17 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { type Lang } from '../lib/paths';
 import { t } from '../i18n/ui';
-import { contact, gaMeasurementId, gtmContainerId } from '../data/site';
+import { contact, gaMeasurementId, gtmContainerId, newsletterForms } from '../data/site';
 const gaOn = Boolean(import.meta.env.PUBLIC_GA_MEASUREMENT_ID || gaMeasurementId || import.meta.env.PUBLIC_GTM_ID || gtmContainerId);
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang).privacy;
+const base = gaOn ? d.bodyGa : d.body;
+const sections = newsletterForms[lang]
+  ? [[base[0][0], d.newsletterCollects], d.newsletter, ...base.slice(1)]
+  : base;
 ---
 <BaseLayout lang={lang} title={d.title} description={d.description}>
   <section class="page-hero"><div class="container"><h1>{d.h1}</h1></div></section>
   <section class="section" style="padding-top:0">
     <article class="container prose">
-      {(gaOn ? d.bodyGa : d.body).map(([h, p]) => <><h2>{h}</h2><p>{p}</p></>)}
+      {sections.map(([h, p]) => <><h2>{h}</h2><p>{p}</p></>)}
       <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
     </article>
   </section>

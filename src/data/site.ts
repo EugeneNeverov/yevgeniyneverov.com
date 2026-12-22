@@ -82,3 +82,10 @@ export const gaMeasurementId = 'G-Z1FNCM9LM6';
  * (the container sends data to GA4 itself), and only after the visitor accepts cookies.
  */
 export const gtmContainerId = 'GTM-MW4GBWL3';
+
+/**
+ * MailerLite signup form endpoints, one form per language:
+ * https://assets.mailerlite.com/jsonp/<account>/forms/<form>/subscribe
+ * While a value is empty, the signup block and its privacy section stay off for that language.
+ */
+export const newsletterForms: Record<'en' | 'ru', string> = { en: '', ru: '' };
