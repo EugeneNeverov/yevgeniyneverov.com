@@ -88,4 +88,7 @@ export const gtmContainerId = 'GTM-MW4GBWL3';
  * https://assets.mailerlite.com/jsonp/<account>/forms/<form>/subscribe
  * While a value is empty, the signup block and its privacy section stay off for that language.
  */
-export const newsletterForms: Record<'en' | 'ru', string> = { en: '', ru: '' };
+export const newsletterForms: Record<'en' | 'ru', string> = {
+  en: 'https://assets.mailerlite.com/jsonp/2882288/forms/207552271874000751/subscribe',
+  ru: 'https://assets.mailerlite.com/jsonp/2882288/forms/207552173059344301/subscribe',
+};
