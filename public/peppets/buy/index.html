@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout · Peppets</title><meta name="description" content="Peppets checkout"><link rel="stylesheet" href="/peppets/style.css"></head><body><nav><b>Peppets</b><a href="/peppets/">Overview</a><a href="/peppets/#pricing">Pricing</a><a href="/peppets/terms/">Terms</a><a href="/peppets/refund/">Refunds</a><a href="/peppets/privacy/">Privacy</a><a href="/">yevgeniyneverov.com</a></nav><main><h1>Checkout</h1>
+<p id="msg">Opening checkout…</p>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), msg = document.getElementById('msg');
+  var price = q.get('price') || '', skin = q.get('skin') || '', install = q.get('install') || '', token = q.get('token') || '';
+  var locales = { ru: 'ru', en: 'en', es: 'es', zh: 'zh-Hans', de: 'de' };
+  if (q.get('done')) { msg.textContent = 'Thank you! Your item will appear in the app in a few seconds.'; return; }
+  if (!/^pri_[a-z0-9]+$/.test(price) || !/^[A-Za-z]{2,20}$/.test(skin) || !/^[0-9a-f-]{36}$/.test(install) || !/^(test|live)_[a-z0-9]+$/.test(token)) {
+    msg.textContent = 'This link is incomplete. Open the shop from the Peppets app and try again.'; return;
+  }
+  if (q.get('env') === 'sandbox') Paddle.Environment.set('sandbox');
+  Paddle.Initialize({ token: token });
+  Paddle.Checkout.open({
+    items: [{ priceId: price, quantity: 1 }], customData: { install: install, skin: skin },
+    settings: { displayMode: 'overlay', locale: locales[q.get('lang')] || 'en', allowLogout: false,
+                successUrl: location.origin + '/peppets/buy/?done=1' }
+  });
+})();
+</script>
+</main><footer>© 2026 Yevgeniy Neverov. Peppets is sold through Paddle.com, our Merchant of Record. Contact: <a href="mailto:support@yevgeniyneverov.com">support@yevgeniyneverov.com</a> · <a href="/peppets/terms/">Terms</a> · <a href="/peppets/refund/">Refund policy</a> · <a href="/peppets/privacy/">Privacy</a></footer></body></html>
