@@ -8,3 +8,5 @@ h1{font-size:34px;line-height:1.2;margin:8px 0 12px}h2{font-size:22px;margin:36p
 table{border-collapse:collapse;width:100%}td,th{padding:8px 10px;border-bottom:1px solid #2c2f40;text-align:left}
 footer{max-width:760px;margin:0 auto;padding:20px;color:var(--mute);font-size:14px;border-top:1px solid #2c2f40}
 img{max-width:100%;image-rendering:pixelated;border-radius:12px}.mute{color:var(--mute)}
+.btn{display:inline-block;padding:.7em 1.3em;border-radius:8px;background:#1f6f5c;color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#185848}
