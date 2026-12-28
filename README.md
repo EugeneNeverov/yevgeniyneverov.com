@@ -55,3 +55,7 @@ English lives at the site root, Russian under `/ru/`.
 ## Analytics
 
 Set the repository variable `PUBLIC_CF_ANALYTICS_TOKEN` (Cloudflare Web Analytics, free) or `PUBLIC_PLAUSIBLE_DOMAIN` (Plausible) to enable cookieless analytics. The MVP intentionally avoids advertising pixels and non-essential cookies.
+
+## Support
+
+If this site or its articles are useful to you, you can support my work on [Ko-fi](https://ko-fi.com/yevgeniy).
